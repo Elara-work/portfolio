@@ -1,0 +1,558 @@
+/* ============================================
+   作品数据模块（核心内容文件）
+   ────────────────────────────────────────────
+   分类定义见下方 CATEGORIES，新增案例时：
+   1. 复制任意一个作品对象，改 id 和 category
+   2. 填写 zh / en 两套内容
+   3. 封面图放 assets/img/ 后写 image: "文件名.jpg"
+   ============================================ */
+
+const CATEGORIES = {
+  branding:  { zh: "企业定制", en: "Corporate" },
+  logo:      { zh: "Logo",    en: "Logo" },
+  card:      { zh: "名片",    en: "Business Cards" },
+  poster:    { zh: "海报",    en: "Posters" },
+  booklet:   { zh: "画册",    en: "Booklets" },
+  packaging: { zh: "包装",    en: "Packaging" },
+};
+
+const WORKS = [
+  {
+    id: "elara-stationery",
+    category: "branding",
+    date: "2026-12-22",
+    year: "2026",
+    featured: true,
+    cover: { image: "work-branding.jpg" },
+    tags: { zh: ["视觉识别", "印刷品"], en: ["Visual Identity", "Print"] },
+    meta: {
+      client: { zh: "企业定制", en: "Corporate Client" },
+      role: { zh: "视觉设计 / 印刷统筹", en: "Visual Design / Print Coordination" },
+    },
+    zh: {
+      title: "ELARA 企业定制视觉套系",
+      summary:
+        "为一家设计工作室定制的基础视觉套系：信纸、信封、文件夹三件套，从设计到印刷一条线完成。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "客户需要一套能日常使用、又能体现品牌气质的基础视觉物料。预算有限，但希望纸张质感不能廉价，所以设计上做减法，把成本留给纸张和工艺。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "整体走极简路线：奶油色底 + 陶土橙文字，Logo 只在右上角出现一次，靠留白和纸张本身说话。信息层级控制在两档以内，避免套系内部互相抢视觉。",
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: [
+            "定稿三件套如下，印刷采用胶版纸四色印刷，不需要后道工艺，控制在预算内。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
+              label: "细节图占位 · 待替换实拍",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "客户反馈纸张质感超出预期。反思：信封规格一开始没确认清楚，打样后才发现尺寸偏小，多打了一轮样。以后需求沟通阶段就把成品尺寸清单固定下来。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Corporate Stationery Set",
+      summary:
+        "A foundational stationery suite for a design studio: letterhead, envelope, and folder — designed and printed in one pipeline.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "The client needed everyday basic stationery that still carried brand character. Budget was tight but paper quality was non-negotiable, so the design was simplified to leave room for stock and finishing.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "A minimal approach: cream base with terracotta type, the logo appearing once per item. Information hierarchy kept to two levels so the pieces don't compete with each other.",
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: [
+            "The final three-piece set, printed offset in four colors on uncoated stock — no special finishing, staying within budget.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
+              label: "Detail shot placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "The client was happy with the paper quality. Lesson learned: envelope sizes weren't confirmed early enough, costing an extra proofing round. Next time, lock the dimension list during briefing.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "elara-logo",
+    category: "logo",
+    date: "2026-12-15",
+    year: "2026",
+    featured: false,
+    cover: { image: "work-logo.jpg" },
+    tags: { zh: ["Logo", "字体设计"], en: ["Logo", "Lettering"] },
+    meta: {
+      client: { zh: "个人项目", en: "Personal Project" },
+      role: { zh: "独立设计", en: "Independent Design" },
+    },
+    zh: {
+      title: "ELARA Logo 设计提案",
+      summary:
+        "为自己的品牌做一套 Logo 提案：三个图形方向的探索，以及字标与图形标组合的最终方案。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "给自己品牌定一套 Logo：既要能用在小尺寸的名片上，也要能印在包装盒这种大面上。这是给自己做设计，反而最容易纠结。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "探索了三个方向：几何图形标（适合缩放）、纯字标（气质沉稳）、图形+字标组合（应用最灵活）。最终选了组合方案，图形在名片上单独用，整套物料上用完整组合。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
+              label: "方向 A：纯字标（被推翻）",
+            },
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: ["最终方案与最小尺寸测试。"],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
+              label: "最小尺寸应用测试占位",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "Logo 已经在全站和名片、包装上实际使用。反思：给自己做设计的效率远低于给客户做，关键是提前写清楚使用场景清单，再动手画。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Logo Design Proposal",
+      summary:
+        "A logo proposal for my own brand: three graphic directions explored, ending in a combined wordmark + symbol system.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "A logo for my own brand that works at business-card size and on large packaging surfaces. Designing for yourself is paradoxically the hardest to decide.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "Three directions: a geometric symbol (scales well), a pure wordmark (quiet and steady), and a combined lockup (most flexible in application). The combined system won — symbol alone on cards, full lockup elsewhere.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
+              label: "Direction A: pure wordmark (rejected)",
+            },
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: ["The final system and minimum-size testing."],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
+              label: "Minimum size test placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "The logo is now in actual use across this site, cards, and packaging. Reflection: listing usage scenarios before drawing anything would have saved days of second-guessing.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "elara-business-card",
+    category: "card",
+    date: "2026-12-08",
+    year: "2026",
+    featured: true,
+    cover: { image: "work-card.jpg" },
+    tags: { zh: ["名片", "特种纸"], en: ["Business Card", "Specialty Paper"] },
+    meta: {
+      client: { zh: "个人项目 · 已安排印刷", en: "Personal · Printed" },
+      role: { zh: "设计 + 印刷", en: "Design + Printing" },
+    },
+    zh: {
+      title: "ELARA 个人名片",
+      summary:
+        "一张自己用的名片，也是定制印刷服务的样品：正反两面、特种纸印刷，含打样对比记录。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "名片是接设计活时递出去的第一张脸，索性把「设计 + 印刷」这条服务线也演示在名片本身上：正面品牌信息，反面联系方式（电话 138 0000 0000、地址为虚拟占位，用于示例展示）。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "正面只用两个字重：品牌名大字、职位小字，陶土橙是唯一的强调色。背面联系方式全部左对齐一条线，方便扫读。纸张选了 350g 特种纸，裸边裁切。",
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: [
+            "成品实拍与打样对比。打样阶段重点校了橙色的饱和度——屏幕上看着正，纸上偏暗，最后把网点降了 5%。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
+              label: "成品实拍占位 · 待替换",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "成品手感很好，已经实际使用。反思：特纸印刷的色彩管理比铜版纸更不稳定，重要项目一定要留出至少一轮打样时间。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Personal Business Card",
+      summary:
+        "My own business card, doubling as a sample for the custom printing service: two-sided, printed on specialty stock, with proofing notes.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "A business card is the first thing you hand over, so I made it demonstrate the design-plus-printing service itself: brand info on the front, contact details on the back (phone 138 0000 0000 and address are fictional placeholders).",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "Only two type weights on the front: big brand name, small role. Terracotta as the single accent. Back-side contacts left-aligned in one line for scannability. Stock: 350g specialty paper, trimmed edges.",
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: [
+            "Final shots and proofing comparison. The proof stage focused on orange saturation — it looked right on screen but darker on paper, so the dot gain was reduced by 5%.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
+              label: "Final shot placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "The cards feel great and are in daily use. Reflection: color management on specialty stock is less predictable than coated paper — always budget at least one proofing round.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "elara-poster",
+    category: "poster",
+    date: "2026-11-20",
+    year: "2026",
+    featured: true,
+    cover: { image: "work-poster.jpg" },
+    tags: { zh: ["海报", "字体排印"], en: ["Poster", "Typography"] },
+    meta: {
+      client: { zh: "自主练习", en: "Self-initiated" },
+      role: { zh: "独立设计", en: "Independent Design" },
+    },
+    zh: {
+      title: "ELARA 主题海报",
+      summary:
+        "一张以品牌名为主题的字形海报练习：大字标 + 几何图形构成，探索衬线字在海报上的张力。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "想检验自己「用尽量少的元素撑起一张海报」的想法：只用品牌字标和两个几何形状，不做任何插画。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "构图走「上重下轻」：字标压在画面上三分之一处，底部用形状群做视觉锚点。试过居中对称的版本，太像封面不像海报，放弃了。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
+              label: "对称构图版本（被推翻）",
+            },
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: ["定稿海报与上墙效果。"],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #2a1d16 100%)",
+              label: "上墙实拍占位 · 待替换",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "这张海报的构图逻辑后来被复用到了包装设计上。反思：海报练习的价值不在「好看」，而在建立一套可以反复调用的构图语汇。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Typography Poster",
+      summary:
+        "A poster exercise built around the brand wordmark: large type plus geometric shapes, testing the tension of serifs in poster format.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "A test of the idea that a poster can hold with minimal elements: only the wordmark and two geometric shapes, no illustration.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "Top-heavy composition: the wordmark sits in the upper third, with a cluster of shapes anchoring the bottom. A centered symmetric version felt like a book cover, not a poster — rejected.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
+              label: "Symmetric version (rejected)",
+            },
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: ["The final poster and how it looks on a wall."],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #c25e3a 0%, #2a1d16 100%)",
+              label: "Wall shot placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "The compositional logic was later reused in packaging work. Reflection: poster exercises matter less for \"looking good\" than for building a reusable compositional vocabulary.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "elara-booklet",
+    category: "booklet",
+    date: "2026-11-05",
+    year: "2026",
+    featured: false,
+    cover: { image: "work-booklet.jpg" },
+    tags: { zh: ["画册", "骑马钉"], en: ["Booklet", "Saddle Stitch"] },
+    meta: {
+      client: { zh: "企业定制", en: "Corporate Client" },
+      role: { zh: "版式设计 / 印刷统筹", en: "Layout / Print Coordination" },
+    },
+    zh: {
+      title: "ELARA 品牌画册",
+      summary:
+        "12 页品牌介绍画册：骑马钉装订、跨页版式，重点是把画册的印刷工艺和页面节奏一起考虑。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "给品牌做一本随身携带的介绍画册，场景是递给客户翻阅。12 页、A5 大小，骑马钉装订控制成本。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "版式按「节奏呼吸」排布：文字页和图片页交替，每两个跨页出现一次橙色色块作为视觉锚点。页边距统一网格，翻页时视线落点稳定。",
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: [
+            "成品跨页实拍。骑马钉对页数有要求（4 的倍数），定稿时把多余的 2 页合并掉了。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
+              label: "内页跨页占位 · 待替换",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "客户翻阅反馈不错。反思：画册设计和单页海报最大的区别是「翻页节奏」，先定 12 页的信息分布图，再设计每一页，效率高很多。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Brand Booklet",
+      summary:
+        "A 12-page brand booklet: saddle-stitched with spread-based layouts, designed with both printing constraints and page rhythm in mind.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "A pocket-size brand booklet to hand to clients: 12 pages, A5, saddle stitch to keep cost down.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "Layouts alternate between text and image pages, with a terracotta block appearing every two spreads as a visual anchor. A single grid keeps the eye's landing point stable while flipping.",
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: [
+            "Final spread shots. Saddle stitch requires multiples of 4 pages, so two extra pages were merged before finalizing.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
+              label: "Inner spread placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "Client feedback was positive. Reflection: what separates booklets from single posters is pacing — mapping all 12 pages before designing any single one saved a lot of time.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "elara-packaging",
+    category: "packaging",
+    date: "2026-10-18",
+    year: "2026",
+    featured: false,
+    cover: { image: "work-packaging.jpg" },
+    tags: { zh: ["包装", "刀版"], en: ["Packaging", "Dieline"] },
+    meta: {
+      client: { zh: "企业定制 · 已安排印刷", en: "Corporate · Printed" },
+      role: { zh: "包装设计 / 刀版绘制", en: "Packaging / Dieline" },
+    },
+    zh: {
+      title: "ELARA 产品包装盒",
+      summary:
+        "一个简约风格的产品包装盒：从刀版图到模切成型一条线完成，包装同时是品牌视觉的展示面。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "为小体积产品设计外包装盒。需求是「拿在手里不像快递盒」，成本控制在普通瓦楞之上、精装盒之下。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "盒型选最常见的天地盖，把设计力气花在印刷面上：Logo + 图形标居中，大面积留白靠纸张的米色撑质感。刀版图自己绘制，交给印刷厂直接模切。",
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: [
+            "成品盒实拍。模切误差比预想大 1mm 左右，Logo 因此整体往里收了 2mm。",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #6b4a3a 0%, #2a1d16 100%)",
+              label: "刀版图占位 · 待替换",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "包装已随产品一起交付。反思：包装是「设计要给印刷误差让路」最典型的品类，关键元素离折线和切口至少留 3mm，这条经验直接写进了我的印刷检查清单。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Product Packaging Box",
+      summary:
+        "A minimalist product box: from dieline to die-cut forming in one pipeline, where the packaging itself becomes a brand surface.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "Outer packaging for a small product. The brief: it shouldn't feel like a shipping box, with cost between corrugated stock and a rigid box.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "A common lid-and-base structure, with the effort spent on the printed surface: centered logo and symbol, generous whitespace carried by the cream stock. I drew the dieline myself for direct die-cutting.",
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: [
+            "Final box shots. Die-cut tolerance was about 1mm larger than expected, so the logo was pulled in 2mm overall.",
+          ],
+          gallery: [
+            {
+              gradient: "linear-gradient(135deg, #6b4a3a 0%, #2a1d16 100%)",
+              label: "Dieline placeholder",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "Delivered together with the product. Reflection: packaging is the classic category where design yields to print tolerance — keep key elements at least 3mm from folds and cuts. Now part of my print checklist.",
+          ],
+        },
+      ],
+    },
+  },
+];
