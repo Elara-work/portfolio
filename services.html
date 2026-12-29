@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>定制印刷 · Elara</title>
   <meta name="description" content="设计 + 印刷一条线服务：从需求沟通到成品交付，全流程一个人对接。">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227b">
 </head>
 <body>
 
@@ -16,6 +16,7 @@
         <a href="index.html" data-i18n="nav.home">首页</a>
         <a href="works/index.html" data-i18n="nav.works">作品</a>
         <a href="services.html" data-i18n="nav.services">服务</a>
+        <a href="orders.html" data-i18n="nav.orders">订单</a>
         <a href="about.html" data-i18n="nav.about">关于</a>
         <a href="contact.html" data-i18n="nav.contact">联系</a>
       </nav>
@@ -40,27 +41,41 @@
       <div class="container">
         <div class="section-head"><h2 data-i18n="services.process.title">服务流程</h2></div>
         <div class="process-grid">
-          <div class="step-card">
+          <div class="step-card" data-step="1">
             <div class="step-num">01</div>
             <h3 data-i18n="services.step1.t">沟通需求</h3>
             <p data-i18n="services.step1.d"></p>
           </div>
-          <div class="step-card">
+          <div class="step-card" data-step="2">
             <div class="step-num">02</div>
             <h3 data-i18n="services.step2.t">设计定稿</h3>
             <p data-i18n="services.step2.d"></p>
           </div>
-          <div class="step-card">
+          <div class="step-card" data-step="3">
             <div class="step-num">03</div>
             <h3 data-i18n="services.step3.t">打样确认</h3>
             <p data-i18n="services.step3.d"></p>
           </div>
-          <div class="step-card">
+          <div class="step-card" data-step="4">
             <div class="step-num">04</div>
             <h3 data-i18n="services.step4.t">印刷交付</h3>
             <p data-i18n="services.step4.d"></p>
           </div>
         </div>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:14px">
+          💡 点击任意节点即可开始：01 智能小助手在线沟通 → 02 选模板出预览 → 03 勾选样本确认 → 04 选参数算价下单
+        </p>
+      </div>
+    </section>
+
+    <!-- 我的订单 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="orders.title">我的订单</h2>
+          <a class="more" href="orders.html" data-i18n="orders.viewAll">全部订单 →</a>
+        </div>
+        <div id="ordersList"></div>
       </div>
     </section>
 
@@ -110,6 +125,17 @@
     </section>
   </main>
 
+  <!-- 服务流程工作流弹窗 -->
+  <div id="wfOverlay" class="wf-overlay" hidden>
+    <div class="wf-modal">
+      <div class="wf-head">
+        <h3 id="wfTitle"></h3>
+        <button class="icon-btn" id="wfClose" aria-label="关闭">✕</button>
+      </div>
+      <div id="wfBody"></div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
@@ -121,8 +147,12 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/works-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n.js?v=20261227b"></script>
+  <script src="assets/js/works-data.js?v=20261227b"></script>
+  <script src="assets/js/main.js?v=20261227b"></script>
+  <script src="assets/js/workflow.js?v=20261227b"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js?v=20261227b"></script>
 </body>
 </html>

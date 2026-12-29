@@ -729,3 +729,733 @@ img {
   color: var(--text-muted);
   margin-bottom: 24px;
 }
+
+/* ============================================
+   服务流程工作流
+   ============================================ */
+.step-card.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.step-card.clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.step-status {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.step-status.done {
+  color: #3a9e5f;
+}
+
+/* 弹窗 */
+.wf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 15, 10, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wf-overlay[hidden] {
+  display: none;
+}
+
+.wf-modal {
+  background: var(--bg);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.wf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wf-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.wf-body,
+#wfBody {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.wf-desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+.wf-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.wf-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.wf-ok-tip {
+  margin-top: 12px;
+  color: #3a9e5f;
+  font-size: 0.9rem;
+}
+
+/* 聊天 */
+.chat-box {
+  background: var(--bg-soft);
+  border-radius: 12px;
+  padding: 16px;
+  height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 82%;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.msg.bot {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.msg.user {
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chat-input-row input,
+.wf-form input,
+.wf-form select {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.chat-input-row input:focus,
+.wf-form input:focus,
+.wf-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* 模板选择 */
+.tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 560px) {
+  .tpl-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tpl-card {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tpl-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.tpl-card span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 6px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tpl-card.selected {
+  border-color: var(--accent);
+}
+
+.tpl-card.selected span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 设计预览 */
+.tpl-preview {
+  margin-top: 18px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  position: relative;
+}
+
+.tpl-preview strong {
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.tpl-preview span {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.tpl-preview em {
+  font-style: normal;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.tpl-preview i {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-style: normal;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+/* 名片模板排版（按参考图复刻） */
+.bc {
+  margin-top: 18px;
+  aspect-ratio: 5 / 3;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  font-family: "Futura", "Avenir Next", "Century Gothic", "Poppins", "PingFang SC", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+.bc-tag {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  color: #888;
+}
+
+/* —— 深色版：左 Logo 栏 + 右姓名/职位/联系 —— */
+.bc--dark {
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 7% 8%;
+  gap: 7%;
+}
+
+.bc-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 22%;
+}
+
+.bc-mark {
+  width: clamp(30px, 7vw, 46px);
+  height: auto;
+}
+
+.bc-word {
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  font-weight: 600;
+  font-size: clamp(0.78rem, 2.2vw, 1.15rem);
+}
+
+.bc-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-name {
+  font-size: clamp(1.15rem, 3.6vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bc-role {
+  color: #e3a63b;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  margin-top: 2px;
+  margin-bottom: 7%;
+}
+
+.bc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5%;
+}
+
+.bc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(0.72rem, 1.9vw, 0.92rem);
+}
+
+.bc-row span {
+  color: #f0ede7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-row i {
+  font-style: normal;
+  flex: 0 0 auto;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 0.45em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88em;
+}
+
+.bc--dark .bc-row i {
+  background: #e3a63b;
+  color: #fff;
+}
+
+/* —— 浅色版：渐变手写体 + 左下二维码 + 右侧联系行 —— */
+.bc--light {
+  background: #fff;
+  border: 1px solid #ececec;
+}
+
+.bc-hello {
+  position: absolute;
+  top: 9%;
+  left: 9%;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(100deg, #f26552, #f2a54a, #4aa9e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bc-qr {
+  position: absolute;
+  left: 9%;
+  bottom: 10%;
+  width: 21%;
+  max-width: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+  background: #fff;
+  padding: 4%;
+}
+
+.bc-qr svg {
+  width: 100%;
+  height: auto;
+}
+
+.bc-side {
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-end;
+}
+
+.bc-side .bc-row {
+  width: 100%;
+}
+
+.bc--light .bc-row span {
+  color: #4a463f;
+}
+
+.bc--light .bc-row i {
+  background: #1c1a17;
+  color: #fff;
+}
+
+/* —— 薄荷版 —— */
+.bc--mint {
+  background: linear-gradient(135deg, #57bd95, #79d3ae);
+  color: #fff;
+}
+
+.bc--mint .bc-row span {
+  color: #fff;
+}
+
+.bc--mint .bc-row i {
+  background: #fff;
+  color: #2e7d5f;
+}
+
+/* 名片排版风格切换 */
+.style-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.style-picker > span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.style-chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.style-chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 表单 */
+.wf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wf-form label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wf-form label span {
+  flex: 0 0 88px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* 打样清单 */
+.proof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proof-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease;
+}
+
+.proof-item.checked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.proof-item input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* 价格与订单 */
+.price-box {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--bg-soft);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-box span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.price-box strong {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.pay-success {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.pay-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #3a9e5f;
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-info {
+  margin: 20px auto;
+  max-width: 320px;
+  text-align: left;
+}
+
+.order-info div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.92rem;
+}
+
+.order-info dt {
+  color: var(--text-muted);
+}
+
+.wf-demo {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* 我的订单 */
+.order-empty {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.order-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.order-head strong {
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.order-state {
+  font-size: 0.78rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.order-card .order-info {
+  margin: 0;
+  max-width: none;
+}
+
+/* 账号登录 / 注册 */
+.auth-panel {
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.auth-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-form label span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.auth-form input {
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.auth-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.auth-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.auth-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .auth-panel {
+    padding: 20px;
+  }
+}
