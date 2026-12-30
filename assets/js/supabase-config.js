@@ -11,7 +11,7 @@
    两个值都填好且非空，账号系统即自动启用。
    ============================================ */
 
-const SUPABASE_URL = ""; // 例如 "https://abcdefgh.supabase.co"
-const SUPABASE_ANON_KEY = ""; // 例如 "eyJhbGciOi..."
+const SUPABASE_URL = "https://dlptgcfvdkoyxykupocr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XoSWmM6OpdqcGHK1HPrNrQ_Op9nmccF";
 
 const SUPABASE_READY = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
