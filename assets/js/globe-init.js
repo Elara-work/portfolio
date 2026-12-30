@@ -1,54 +1,175 @@
 /* ============================================
-   全球服务范围点阵地球（关于页）
-   库：cobe（assets/js/vendor/cobe.js，5KB WebGL）
-   交互：自动旋转；系统开启"减弱动态效果"时静止
+   全球服务范围地球（关于页）
+   库：globe.gl（vendor/globe.gl.js，内置 Three.js）
+   功能：点阵大陆（陆地采样点）+ 城市标签
+        + 杭州出发的流动弧线 + 大气光晕
+   跟随网站明暗主题变色；跟随中英切换改城市标签
    ============================================ */
 
 (function () {
-  const canvas = document.getElementById("globeCanvas");
-  // esbuild 打包后全局是 { default: fn }，兼容两种形态
-  const GlobeLib = window.Globe;
-  const globeFn = typeof GlobeLib === "function" ? GlobeLib : GlobeLib && GlobeLib.default;
-  if (!canvas || typeof globeFn !== "function") return;
+  const el = document.getElementById("globeViz");
+  if (!el || typeof Globe !== "function") return;
 
-  // 站点朱红 #d0342c
-  const accent = [0.82, 0.2, 0.17];
-  const markers = [
-    { location: [30.25, 120.17], size: 0.09 },  // 杭州 · 本地
-    { location: [1.35, 103.82], size: 0.05 },   // 新加坡
-    { location: [35.68, 139.69], size: 0.05 },  // 东京
-    { location: [51.5, -0.12], size: 0.05 },    // 伦敦
-    { location: [40.71, -74.0], size: 0.05 },   // 纽约
-    { location: [37.77, -122.42], size: 0.05 }, // 旧金山
-    { location: [-33.87, 151.21], size: 0.05 }, // 悉尼
-  ];
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let phi = 4.4;
-  let size = 0;
-
-  globeFn(canvas, {
-    devicePixelRatio: dpr,
-    phi: phi,
-    theta: 0.25,
-    dark: 1,
-    diffuse: 1.4,
-    mapSamples: 16000,
-    mapBrightness: 5,
-    baseColor: [0.24, 0.21, 0.18],
-    markerColor: accent,
-    glowColor: [0.12, 0.1, 0.09],
-    markers: markers,
-    onRender: function (state) {
-      const w = Math.round(canvas.offsetWidth * dpr);
-      if (w && w !== size) {
-        size = w;
-        state.width = w;
-        state.height = w;
+  // ---------- 射线法：判断经纬度是否在陆地环内 ----------
+  function inRing(lng, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function inLand(lng, lat, feats) {
+    for (const f of feats) {
+      const g = f.geometry;
+      const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      for (const poly of polys) {
+        if (inRing(lng, lat, poly[0])) {
+          let hole = false;
+          for (let h = 1; h < poly.length; h++) if (inRing(lng, lat, poly[h])) { hole = true; break; }
+          if (!hole) return true;
+        }
       }
-      if (!reduced) phi += 0.004;
-      state.phi = phi;
+    }
+    return false;
+  }
+
+  // ---------- 城市与弧线 ----------
+  const HUB = { lat: 30.25, lng: 120.17, zh: "杭州", en: "Hangzhou", hub: true };
+  const CITIES = [
+    { lat: 1.35, lng: 103.82, zh: "新加坡", en: "Singapore" },
+    { lat: 35.68, lng: 139.69, zh: "东京", en: "Tokyo" },
+    { lat: 51.5, lng: -0.12, zh: "伦敦", en: "London" },
+    { lat: 40.71, lng: -74.0, zh: "纽约", en: "New York" },
+    { lat: 37.77, lng: -122.42, zh: "旧金山", en: "San Francisco" },
+    { lat: -33.87, lng: 151.21, zh: "悉尼", en: "Sydney" },
+  ];
+  const LABELS = [HUB, ...CITIES];
+  const ARCS = CITIES.map((c) => ({
+    startLat: HUB.lat,
+    startLng: HUB.lng,
+    endLat: c.lat,
+    endLng: c.lng,
+  }));
+
+  // ---------- 主题配色 ----------
+  const PALETTES = {
+    dark: {
+      sphere: "#10131c",
+      dots: "#9aa3b8",
+      atmosphere: "#536dfe",
+      label: "#f5f2ea",
+      arc: "#d0342c",
     },
-  });
+    light: {
+      sphere: "#d8d1c3",
+      dots: "#4a4338",
+      atmosphere: "#d0342c",
+      label: "#231f19",
+      arc: "#b02c25",
+    },
+  };
+  const currentTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  // main.js 的全局 lang（let 声明在全局词法作用域，跨脚本可见）
+  const curLang = () => (typeof lang !== "undefined" && lang === "en" ? "en" : "zh");
+
+  // ---------- 尺寸 ----------
+  const size = () => Math.min(480, Math.round(window.innerWidth * 0.88));
+  el.style.width = size() + "px";
+  el.style.height = size() + "px";
+
+  // ---------- 初始化 ----------
+  fetch("assets/data/land-110m.json")
+    .then((r) => r.json())
+    .then((topo) => {
+      const land = topojson.feature(topo, topo.objects.land).features;
+
+      // 2.2° 网格采样陆地点（约 4000 个）
+      const dots = [];
+      for (let lat = -84; lat <= 84; lat += 2.2) {
+        for (let lng = -180; lng < 180; lng += 2.2) {
+          if (inLand(lng, lat, land)) dots.push({ lat, lng });
+        }
+      }
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const p0 = PALETTES[currentTheme()];
+
+      const world = Globe({ width: size(), height: size() })(el);
+
+      world
+        .backgroundColor("rgba(0,0,0,0)")
+        .showAtmosphere(true)
+        .atmosphereColor(p0.atmosphere)
+        .atmosphereAltitude(0.2)
+        .pointsData(dots)
+        .pointLat((d) => d.lat)
+        .pointLng((d) => d.lng)
+        .pointColor(() => PALETTES[currentTheme()].dots)
+        .pointAltitude(0.004)
+        .pointRadius(0.22)
+        .labelsData(LABELS)
+        .labelLat((d) => d.lat)
+        .labelLng((d) => d.lng)
+        .labelText((d) => (curLang() === "zh" ? d.zh : d.en))
+        .labelColor(() => PALETTES[currentTheme()].label)
+        .labelSize(0.95)
+        .labelDotRadius((d) => (d.hub ? 0.42 : 0.32))
+        .labelDotOrientation("bottom")
+        .labelResolution(2)
+        .labelAltitude(0.008)
+        .arcsData(ARCS)
+        .arcColor(() => PALETTES[currentTheme()].arc)
+        .arcStroke(0.42)
+        .arcDashLength(0.4)
+        .arcDashGap(0.25)
+        .arcDashInitialGap(() => Math.random())
+        .arcDashAnimateTime(5200)
+        .arcAltitudeAutoScale(0.42);
+
+      // 球体底色（无贴图，纯色受光 + 轻微自发光）
+      const mat = world.globeMaterial();
+      mat.color.set(p0.sphere);
+      if (mat.emissive) mat.emissive.set(p0.sphere);
+      mat.emissiveIntensity = 0.35;
+
+      world.controls().enableZoom = false;
+      world.controls().autoRotate = !reduced;
+      world.controls().autoRotateSpeed = 0.55;
+
+      // ---------- 主题切换：跟随 data-theme ----------
+      let theme = currentTheme();
+      new MutationObserver(() => {
+        const next = currentTheme();
+        if (next === theme) return;
+        theme = next;
+        const p = PALETTES[theme];
+        world.pointColor(() => p.dots);
+        world.arcColor(() => p.arc);
+        world.labelColor(() => p.label);
+        world.atmosphereColor(p.atmosphere);
+        mat.color.set(p.sphere);
+        if (mat.emissive) mat.emissive.set(p.sphere);
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+
+      // ---------- 语言切换：城市标签跟随 ----------
+      document.addEventListener("elara:lang", () => {
+        world.labelText((d) => (curLang() === "zh" ? d.zh : d.en));
+      });
+
+      // ---------- 窗口缩放 ----------
+      window.addEventListener("resize", () => {
+        const s = size();
+        el.style.width = s + "px";
+        el.style.height = s + "px";
+        world.width(s).height(s);
+      });
+    })
+    .catch(() => {
+      /* 陆地数据加载失败时静默，不影响页面其余部分 */
+    });
 })();

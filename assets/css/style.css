@@ -755,12 +755,8 @@ img {
   margin-bottom: 4px;
 }
 
-.globe-inner canvas {
-  width: min(420px, 86vw);
-  height: auto;
-  aspect-ratio: 1 / 1;
+.globe-inner #globeViz {
   margin: 12px 0 8px;
-  touch-action: pan-y;
 }
 
 .globe-inner p {

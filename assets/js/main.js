@@ -29,6 +29,8 @@ function toggleLang() {
   if (typeof renderCase === "function" && document.getElementById("caseRoot")) renderCase();
   if (window.workflowRerender) window.workflowRerender();
   if (typeof renderAccountPage === "function" && document.getElementById("accountRoot")) renderAccountPage();
+  // 地球等自渲染组件监听语言变化
+  document.dispatchEvent(new CustomEvent("elara:lang"));
 }
 
 // ---------- 主题 ----------
