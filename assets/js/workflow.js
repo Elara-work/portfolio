@@ -330,7 +330,7 @@ function renderStep3() {
     const ids = [...body.querySelectorAll(".proof-item input:checked")].map((c) => c.value);
     if (!ids.length) return alert(t("wf.s3.pickOne"));
     saveOrder({ proofs: ids, step3Done: true });
-    renderStep(3);
+    openStep(4);
   };
 }
 
