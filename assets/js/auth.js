@@ -182,8 +182,12 @@ function renderOrderTable(box, cloud) {
     box.innerHTML = `
       <p class="order-empty">${t("orders.cloud.empty")}</p>
       <div style="text-align:center;margin-top:16px">
-        <a class="btn" href="services.html">${t("orders.cloud.go")}</a>
+        <button class="btn" id="startOrderBtn">${t("orders.cloud.go")}</button>
       </div>`;
+    const startBtn = document.getElementById("startOrderBtn");
+    if (startBtn && typeof openStep === "function") {
+      startBtn.onclick = () => openStep(1);
+    }
     return;
   }
   box.innerHTML = `
