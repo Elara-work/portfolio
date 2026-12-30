@@ -756,7 +756,12 @@ img {
 }
 
 .globe-inner #globeViz {
-  margin: 12px 0 8px;
+  margin: 12px auto 8px;
+}
+
+.globe-inner #globeViz canvas {
+  display: block;
+  margin: 0 auto;
 }
 
 .globe-inner p {

@@ -52,21 +52,21 @@
     endLng: c.lng,
   }));
 
-  // ---------- 主题配色 ----------
+  // ---------- 主题配色（暗红球体 + 米色光晕，两种主题统一） ----------
   const PALETTES = {
     dark: {
-      sphere: "#10131c",
-      dots: "#9aa3b8",
-      atmosphere: "#536dfe",
-      label: "#f5f2ea",
-      arc: "#d0342c",
+      sphere: "#6b1a15",
+      dots: "#ecdcc0",
+      atmosphere: "#e9d9b8",
+      label: "#f5ecd9",
+      arc: "#f2e7cf",
     },
     light: {
-      sphere: "#d8d1c3",
-      dots: "#4a4338",
-      atmosphere: "#d0342c",
-      label: "#231f19",
-      arc: "#b02c25",
+      sphere: "#6b1a15",
+      dots: "#ecdcc0",
+      atmosphere: "#e9d9b8",
+      label: "#f5ecd9",
+      arc: "#f2e7cf",
     },
   };
   const currentTheme = () =>
@@ -114,10 +114,10 @@
         .labelLng((d) => d.lng)
         .labelText((d) => (curLang() === "zh" ? d.zh : d.en))
         .labelColor(() => PALETTES[currentTheme()].label)
-        .labelSize(0.95)
-        .labelDotRadius((d) => (d.hub ? 0.42 : 0.32))
+        .labelSize(1.8)
+        .labelDotRadius((d) => (d.hub ? 0.45 : 0.36))
         .labelDotOrientation("bottom")
-        .labelResolution(2)
+        .labelResolution(4)
         .labelAltitude(0.008)
         .arcsData(ARCS)
         .arcColor(() => PALETTES[currentTheme()].arc)
@@ -136,7 +136,7 @@
 
       world.controls().enableZoom = false;
       world.controls().autoRotate = !reduced;
-      world.controls().autoRotateSpeed = 0.55;
+      world.controls().autoRotateSpeed = 0.32;
 
       // ---------- 主题切换：跟随 data-theme ----------
       let theme = currentTheme();
