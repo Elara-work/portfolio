@@ -165,6 +165,9 @@ const I18N = {
     "orders.ship": "预计发货",
     "orders.making": "制作中",
     "orders.shipped": "已发货",
+    "orders.th.no": "订单号",
+    "orders.status": "状态",
+    "orders.table.live": "实时同步中 · 每 15 秒自动刷新",
   },
   en: {
     "site.name": "Elara",
@@ -327,5 +330,8 @@ const I18N = {
     "orders.ship": "Est. shipping",
     "orders.making": "In production",
     "orders.shipped": "Shipped",
+    "orders.th.no": "Order No.",
+    "orders.status": "Status",
+    "orders.table.live": "Live sync · auto-refresh every 15s",
   },
 };

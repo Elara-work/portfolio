@@ -52,7 +52,12 @@ async function renderAccountPage() {
   }
   initSupabase();
   const user = await getCloudUser();
-  user ? renderUserOrders(root, user) : renderAuthPanel(root);
+  if (user) {
+    renderUserOrders(root, user);
+  } else {
+    removeUserChip();
+    renderAuthPanel(root);
+  }
 }
 
 function renderAuthPanel(root, mode = "login") {
@@ -100,30 +105,78 @@ function renderAuthPanel(root, mode = "login") {
 }
 
 async function renderUserOrders(root, user) {
+  renderUserChip(user);
   root.innerHTML = `
     <div class="auth-welcome">
       <span>${t("auth.welcome")}${user.email}</span>
       <button class="icon-btn" id="logoutBtn" title="${t("auth.logout")}">⎋</button>
     </div>
-    <div id="cloudOrders"><p class="order-empty">${t("orders.cloud.loading")}</p></div>`;
+    <div id="cloudOrders"><p class="order-empty">${t("orders.cloud.loading")}</p></div>
+    <p class="table-live">${t("orders.table.live")}</p>`;
 
   document.getElementById("logoutBtn").onclick = async () => {
+    stopOrdersLive();
     await supabaseClient.auth.signOut();
     renderAccountPage();
   };
 
-  const sb = initSupabase();
-  const { data, error } = await sb
+  await refreshOrdersTable();
+
+  // 实时更新：云端每 15 秒轮询 + 本地订单跨标签页同步
+  stopOrdersLive();
+  ordersTimer = setInterval(refreshOrdersTable, 15000);
+  window.addEventListener("storage", onLocalOrdersChanged);
+}
+
+// ---------- 订单表格（本地 + 云端合并，按单号去重，云端为准） ----------
+let ordersTimer = null;
+
+function stopOrdersLive() {
+  if (ordersTimer) clearInterval(ordersTimer);
+  ordersTimer = null;
+  window.removeEventListener("storage", onLocalOrdersChanged);
+}
+
+function onLocalOrdersChanged(e) {
+  if (e.key === ORDER_KEY) refreshOrdersTable();
+}
+
+async function refreshOrdersTable() {
+  const box = document.getElementById("cloudOrders");
+  if (!box || !supabaseClient) return;
+  const { data, error } = await supabaseClient
     .from("orders")
     .select("*")
     .order("paid_at", { ascending: false });
-
-  const box = document.getElementById("cloudOrders");
   if (error) {
     box.innerHTML = `<p class="order-empty">${t("orders.cloud.error")}</p>`;
     return;
   }
-  if (!data?.length) {
+  renderOrderTable(box, data);
+}
+
+function mergedOrders(cloud) {
+  const map = new Map();
+  (getOrder().orders || []).forEach((o) =>
+    map.set(o.no, {
+      order_no: o.no,
+      title: o.title,
+      size: o.sizeId,
+      paper: o.paperId,
+      qty: o.qty,
+      total: o.total,
+      paid_at: new Date(o.paidAt).toISOString(),
+    })
+  );
+  (cloud || []).forEach((o) => map.set(o.order_no, o));
+  return [...map.values()].sort(
+    (a, b) => new Date(b.paid_at) - new Date(a.paid_at)
+  );
+}
+
+function renderOrderTable(box, cloud) {
+  const rows = mergedOrders(cloud);
+  if (!rows.length) {
     box.innerHTML = `
       <p class="order-empty">${t("orders.cloud.empty")}</p>
       <div style="text-align:center;margin-top:16px">
@@ -131,26 +184,59 @@ async function renderUserOrders(root, user) {
       </div>`;
     return;
   }
-  box.innerHTML = data
-    .map((od) => {
-      const s = SIZE_OPTS.find((x) => x.id === od.size);
-      const p = PAPER_OPTS.find((x) => x.id === od.paper);
-      return `
-      <div class="order-card">
-        <div class="order-head">
-          <strong>${od.order_no}</strong>
-          <span class="order-state">${orderStatus(new Date(od.paid_at).getTime())}</span>
-        </div>
-        <dl class="order-info">
-          <div><dt>${t("orders.design")}</dt><dd>${od.title || "—"}</dd></div>
-          <div><dt>${t("orders.spec")}</dt><dd>${s ? s[lang] : od.size || "—"} · ${p ? p[lang] : od.paper || "—"}</dd></div>
-          <div><dt>${t("orders.qty")}</dt><dd>${od.qty}</dd></div>
-          <div><dt>${t("orders.total")}</dt><dd>¥${od.total}</dd></div>
-          <div><dt>${t("orders.ship")}</dt><dd>${shipDate(new Date(od.paid_at).getTime())}</dd></div>
-        </dl>
-      </div>`;
-    })
-    .join("");
+  box.innerHTML = `
+    <div class="table-wrap">
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th>${t("orders.th.no")}</th>
+            <th>${t("orders.design")}</th>
+            <th>${t("orders.spec")}</th>
+            <th>${t("orders.qty")}</th>
+            <th>${t("orders.total")}</th>
+            <th>${t("orders.status")}</th>
+            <th>${t("orders.ship")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map((od) => {
+              const s = SIZE_OPTS.find((x) => x.id === od.size);
+              const p = PAPER_OPTS.find((x) => x.id === od.paper);
+              const paid = new Date(od.paid_at).getTime();
+              return `<tr>
+                <td class="mono">${od.order_no}</td>
+                <td>${od.title || "—"}</td>
+                <td>${s ? s[lang] : od.size || "—"} · ${p ? p[lang] : od.paper || "—"}</td>
+                <td>${od.qty}</td>
+                <td>¥${od.total}</td>
+                <td><span class="order-state">${orderStatus(paid)}</span></td>
+                <td>${shipDate(paid)}</td>
+              </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ---------- 右上角用户标识 ----------
+function renderUserChip(user) {
+  const actions = document.querySelector(".header-actions");
+  if (!actions) return;
+  removeUserChip();
+  if (!user) return;
+  const chip = document.createElement("span");
+  chip.className = "user-chip";
+  chip.title = user.email;
+  chip.innerHTML = `
+    <span class="user-avatar">${user.email[0].toUpperCase()}</span>
+    <span class="user-email">${user.email.split("@")[0].slice(0, 16)}</span>`;
+  actions.insertBefore(chip, actions.firstChild);
+}
+
+function removeUserChip() {
+  document.querySelectorAll(".user-chip").forEach((el) => el.remove());
 }
 
 document.addEventListener("DOMContentLoaded", renderAccountPage);
