@@ -1,0 +1,102 @@
+/* ============================================
+   首页环形轨道画廊（原生实现，无依赖）
+   结构：倾斜椭圆轨道 + 作品封面绕行 + 中心标题
+   ============================================ */
+
+.orbit-section {
+  padding: 12px 0 24px;
+}
+
+.orbit-stage {
+  position: relative;
+  height: 460px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* 虚线椭圆轨道（倾斜角与 JS 中的 TILT 保持一致） */
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border: 1px dashed var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.orbit-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  will-change: transform;
+  display: block;
+}
+
+.orbit-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.orbit-item:hover {
+  border-color: var(--logo-accent, #d0342c);
+}
+
+/* 中心内容 */
+.orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.orbit-center .more {
+  pointer-events: auto;
+  font-size: 0.92rem;
+}
+
+.orbit-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+
+.orbit-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 8px 0 12px;
+}
+
+@media (max-width: 640px) {
+  .orbit-stage {
+    height: 340px;
+  }
+
+  .orbit-title {
+    font-size: 1.5rem;
+  }
+
+  .orbit-sub {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-layer {
+    transition: none;
+  }
+}
