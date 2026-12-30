@@ -699,6 +699,12 @@ img {
   padding-bottom: 80px;
 }
 
+/* 正文：靠左但限宽，避免整行拉满屏幕 */
+.prose .prose-inner {
+  max-width: 760px;
+  margin: 0;
+}
+
 .prose p {
   margin-bottom: 16px;
 }
@@ -706,15 +712,15 @@ img {
 .contact-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .contact-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px;
+  padding: 14px 20px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
