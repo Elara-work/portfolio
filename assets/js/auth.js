@@ -52,9 +52,12 @@ async function renderAccountPage() {
   }
   initSupabase();
   const user = await getCloudUser();
+  const flow = document.getElementById("orderFlowSection");
   if (user) {
+    if (flow) flow.hidden = false;
     renderUserOrders(root, user);
   } else {
+    if (flow) flow.hidden = true;
     removeUserChip();
     renderAuthPanel(root);
   }

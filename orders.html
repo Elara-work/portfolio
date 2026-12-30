@@ -30,7 +30,7 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1 data-i18n="orders.page.title">我的订单</h1>
+        <h1 data-i18n="orders.page.title">订单中心</h1>
         <p data-i18n="orders.page.desc"></p>
       </div>
     </section>
@@ -40,7 +40,50 @@
         <div id="accountRoot"><p class="order-empty">…</p></div>
       </div>
     </section>
+
+    <!-- 在线下单流程（登录后显示） -->
+    <section class="section" id="orderFlowSection" hidden>
+      <div class="container">
+        <div class="section-head"><h2 data-i18n="orders.flow.title">在线下单</h2></div>
+        <div class="process-grid">
+          <div class="step-card" data-step="1">
+            <div class="step-num">01</div>
+            <h3 data-i18n="services.step1.t">沟通需求</h3>
+            <p data-i18n="services.step1.d"></p>
+          </div>
+          <div class="step-card" data-step="2">
+            <div class="step-num">02</div>
+            <h3 data-i18n="services.step2.t">设计定稿</h3>
+            <p data-i18n="services.step2.d"></p>
+          </div>
+          <div class="step-card" data-step="3">
+            <div class="step-num">03</div>
+            <h3 data-i18n="services.step3.t">打样确认</h3>
+            <p data-i18n="services.step3.d"></p>
+          </div>
+          <div class="step-card" data-step="4">
+            <div class="step-num">04</div>
+            <h3 data-i18n="services.step4.t">印刷交付</h3>
+            <p data-i18n="services.step4.d"></p>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:14px" data-i18n="services.hint">
+          💡 点击任意节点即可开始：01 智能小助手在线沟通 → 02 选模板出预览 → 03 勾选样本确认 → 04 选参数算价下单
+        </p>
+      </div>
+    </section>
   </main>
+
+  <!-- 下单流程工作流弹窗 -->
+  <div id="wfOverlay" class="wf-overlay" hidden>
+    <div class="wf-modal">
+      <div class="wf-head">
+        <h3 id="wfTitle"></h3>
+        <button class="icon-btn" id="wfClose" aria-label="关闭">✕</button>
+      </div>
+      <div id="wfBody"></div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -54,12 +97,12 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=20261230b"></script>
+  <script src="assets/js/i18n.js?v=20261230c"></script>
   <script src="assets/js/works-data.js?v=20261230a"></script>
   <script src="assets/js/main.js?v=20261230b"></script>
   <script src="assets/js/workflow.js?v=20261230a"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
-  <script src="assets/js/auth.js?v=20261230b"></script>
+  <script src="assets/js/auth.js?v=20261230c"></script>
 </body>
 </html>
