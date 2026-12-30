@@ -1593,7 +1593,7 @@ img {
   opacity: 0.55;
   max-width: 640px;
   margin-left: auto;
-  margin-right: auto;
+  text-align: right;
 }
 /* 我的订单 */
 .order-empty {

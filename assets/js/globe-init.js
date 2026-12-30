@@ -76,7 +76,7 @@
   const curLang = () => (typeof lang !== "undefined" && lang === "en" ? "en" : "zh");
 
   // ---------- 尺寸 ----------
-  const size = () => Math.min(480, Math.round(window.innerWidth * 0.88));
+  const size = () => Math.min(560, Math.round(window.innerWidth * 0.88));
   el.style.width = size() + "px";
   el.style.height = size() + "px";
 

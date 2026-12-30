@@ -73,7 +73,7 @@ const I18N = {
     "case.back": "← 返回作品列表",
     "about.page.title": "关于我",
     "about.page.desc": "平面设计学习者 / 实践者",
-    "about.globe.title": "全球服务范围",
+    "about.globe.title": "全球范围",
     "about.globe.desc": "支持海外客户远程合作：中英双语沟通、跨时区排期交付，设计稿与印刷成品均可通过国际渠道直达。",
     "contact.page.title": "联系",
     "contact.page.desc": "对某个项目感兴趣，或想聊聊合作？欢迎通过下面的方式找到我。",
