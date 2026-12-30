@@ -127,6 +127,8 @@
         const labelEls = [];
 
         const world = Globe({ width: size(), height: size() })(el);
+      // Safari 兼容：创建后立即显式同步渲染器尺寸
+      world.width(size()).height(size());
 
       world
         .backgroundColor("rgba(0,0,0,0)")
@@ -172,7 +174,8 @@
       world.controls().autoRotateSpeed = 0.32;
 
       // 初始视角对准中国区域，杭州/东京/新加坡标签一打开就可见
-      world.pointOfView({ lat: 26, lng: 112, altitude: 2.4 });
+      // transitionMs=0 瞬时定位，避免与 animateIn 过渡动画在 Safari 下冲突
+      world.pointOfView({ lat: 26, lng: 112, altitude: 2.4 }, 0);
 
       // ---------- 标签遮挡：点在球体背面时隐藏（P·C > R² 判定） ----------
       const R2 = 100 * 100;
