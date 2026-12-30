@@ -66,9 +66,9 @@ img {
 }
 
 .container {
-  max-width: var(--max-width);
+  max-width: 1720px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 2.2vw, 40px);
 }
 
 /* ============================================
@@ -331,7 +331,7 @@ img {
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -482,8 +482,8 @@ img {
    ============================================ */
 .case-hero {
   padding: 72px 0 40px;
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .case-hero h1 {
@@ -521,8 +521,8 @@ img {
 }
 
 .case-body {
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding-bottom: 80px;
 }
 
@@ -574,8 +574,8 @@ img {
    ============================================ */
 .page-hero {
   padding: 72px 0 24px;
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .page-hero h1 {
@@ -590,8 +590,8 @@ img {
 }
 
 .prose {
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding-bottom: 80px;
 }
 
