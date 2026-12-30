@@ -740,6 +740,35 @@ img {
   font-size: 0.92rem;
 }
 
+/* 全球服务范围（关于页）：地球居中 */
+.globe-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 40px;
+}
+
+.globe-inner h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.globe-inner canvas {
+  width: min(420px, 86vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 12px 0 8px;
+  touch-action: pan-y;
+}
+
+.globe-inner p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 560px;
+}
+
 /* ============================================
    页脚
    ============================================ */
