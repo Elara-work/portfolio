@@ -238,7 +238,7 @@ function showPreview(f) {
   if (w.id === "elara-business-card") {
     const rows = f.contact
       ? f.contact.split(/[\/;；,，\n]+/).map((s) => s.trim()).filter(Boolean)
-      : ["hello@elara.studio", "138 0000 0000", "www.elara.studio", "杭州市设计路88号"];
+      : ["elarazxt@gmail.com", "138 0000 0000", "www.elara-design.work", "杭州市设计路88号"];
     const ic = (r) =>
       /@|邮|mail/i.test(r) ? "✉" : /www|http|站|web/i.test(r) ? "◎" : /\d{3}|电话|手机/.test(r) ? "✆" : "◉";
     const style = o.cardStyle || "dark";

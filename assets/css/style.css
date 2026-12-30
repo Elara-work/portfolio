@@ -15,8 +15,9 @@
   --radius: 14px;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
-  --max-width: 1080px;
+  --font-serif: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+  --max-width: 1440px;
 }
 
 [data-theme="dark"] {
@@ -278,7 +279,7 @@ img {
 }
 
 .hero p {
-  max-width: 560px;
+  max-width: 720px;
   margin: 0 auto;
   color: var(--text-muted);
   font-size: 1.05rem;
@@ -374,7 +375,7 @@ img {
    ============================================ */
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
 }
 
@@ -481,7 +482,7 @@ img {
    ============================================ */
 .case-hero {
   padding: 72px 0 40px;
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -520,7 +521,7 @@ img {
 }
 
 .case-body {
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0 auto;
   padding-bottom: 80px;
 }
@@ -573,7 +574,7 @@ img {
    ============================================ */
 .page-hero {
   padding: 72px 0 24px;
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -589,7 +590,7 @@ img {
 }
 
 .prose {
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0 auto;
   padding-bottom: 80px;
 }

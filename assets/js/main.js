@@ -25,6 +25,7 @@ function toggleLang() {
   applyI18n();
   // 有动态内容（作品列表/案例/工作流）的页面需要重渲染
   if (typeof renderWorks === "function") renderWorks();
+  if (typeof renderFeatured === "function") renderFeatured();
   if (typeof renderCase === "function" && document.getElementById("caseRoot")) renderCase();
   if (window.workflowRerender) window.workflowRerender();
   if (typeof renderAccountPage === "function" && document.getElementById("accountRoot")) renderAccountPage();
