@@ -49,8 +49,7 @@ async function renderAccountPage() {
   if (!SUPABASE_READY || !window.supabase) {
     root.innerHTML = `<p class="order-empty">${t("auth.notConfigured")}</p>`;
     return;
-  }
-  initSupabase();
+  }  initSupabase();
   const user = await getCloudUser();
   const flow = document.getElementById("orderFlowSection");
   if (user) {
