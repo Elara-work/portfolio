@@ -699,9 +699,8 @@ img {
   padding-bottom: 80px;
 }
 
-/* 正文：靠左但限宽，避免整行拉满屏幕 */
+/* 正文容器：靠左，不限宽（联系页卡片单独限宽） */
 .prose .prose-inner {
-  max-width: 760px;
   margin: 0;
 }
 
@@ -714,6 +713,7 @@ img {
   flex-direction: column;
   gap: 10px;
   margin-top: 20px;
+  max-width: 760px;
 }
 
 .contact-item {
