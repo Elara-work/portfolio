@@ -1,9 +1,11 @@
 /* ============================================
    全球服务范围地球（关于页）
    库：globe.gl（vendor/globe.gl.js，内置 Three.js）
-   功能：点阵大陆（陆地采样点）+ 城市标签
+   功能：点阵大陆（陆地采样点）+ DOM 胶囊城市标签
         + 杭州出发的流动弧线 + 大气光晕
    跟随网站明暗主题变色；跟随中英切换改城市标签
+   注意：canvas 显示尺寸强制锁定为容器大小，
+   避免 Retina（dpr=2）下按缓冲尺寸放大导致溢出
    ============================================ */
 
 (function () {
@@ -35,6 +37,7 @@
   }
 
   // ---------- 城市与弧线 ----------
+  const LABEL_ALT = 0.015;
   const HUB = { lat: 30.25, lng: 120.17, zh: "杭州", en: "Hangzhou", hub: true };
   const CITIES = [
     { lat: 1.35, lng: 103.82, zh: "新加坡", en: "Singapore" },
@@ -58,14 +61,12 @@
       sphere: "#10131c",
       dots: "#9aa3b8",
       atmosphere: "#536dfe",
-      label: "#f5f2ea",
       arc: "#d0342c",
     },
     light: {
       sphere: "#d8d1c3",
       dots: "#4a4338",
       atmosphere: "#d0342c",
-      label: "#231f19",
       arc: "#b02c25",
     },
   };
@@ -95,6 +96,7 @@
 
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const p0 = PALETTES[currentTheme()];
+      const labelEls = [];
 
       const world = Globe({ width: size(), height: size() })(el);
 
@@ -109,16 +111,6 @@
         .pointColor(() => PALETTES[currentTheme()].dots)
         .pointAltitude(0.004)
         .pointRadius(0.22)
-        .labelsData(LABELS)
-        .labelLat((d) => d.lat)
-        .labelLng((d) => d.lng)
-        .labelText((d) => (curLang() === "zh" ? d.zh : d.en))
-        .labelColor(() => PALETTES[currentTheme()].label)
-        .labelSize(2.4)
-        .labelDotRadius((d) => (d.hub ? 0.5 : 0.4))
-        .labelDotOrientation("bottom")
-        .labelResolution(4)
-        .labelAltitude(0.012)
         .arcsData(ARCS)
         .arcColor(() => PALETTES[currentTheme()].arc)
         .arcStroke(0.42)
@@ -126,7 +118,20 @@
         .arcDashGap(0.25)
         .arcDashInitialGap(() => Math.random())
         .arcDashAnimateTime(5200)
-        .arcAltitudeAutoScale(0.42);
+        .arcAltitudeAutoScale(0.42)
+        .htmlElementsData(LABELS)
+        .htmlLat((d) => d.lat)
+        .htmlLng((d) => d.lng)
+        .htmlAltitude(LABEL_ALT)
+        .htmlElement((d) => {
+          const wrap = document.createElement("div");
+          const pill = document.createElement("div");
+          pill.className = "globe-city" + (d.hub ? " hub" : "");
+          pill.textContent = curLang() === "zh" ? d.zh : d.en;
+          wrap.appendChild(pill);
+          labelEls.push({ pill, d });
+          return wrap;
+        });
 
       // 球体底色（无贴图，纯色受光 + 轻微自发光）
       const mat = world.globeMaterial();
@@ -141,7 +146,29 @@
       // 初始视角对准中国区域，杭州/东京/新加坡标签一打开就可见
       world.pointOfView({ lat: 26, lng: 112, altitude: 2.4 });
 
-      // ---------- 主题切换：跟随 data-theme ----------
+      // ---------- 标签遮挡：点在球体背面时隐藏（P·C > R² 判定） ----------
+      const R2 = 100 * 100;
+      const cityPos = (d) => {
+        const phi = (90 - d.lat) * Math.PI / 180;
+        const theta = (90 - d.lng) * Math.PI / 180;
+        const r = 100 * (1 + LABEL_ALT);
+        return {
+          x: r * Math.sin(phi) * Math.cos(theta),
+          y: r * Math.cos(phi),
+          z: r * Math.sin(phi) * Math.sin(theta),
+        };
+      };
+      const updateLabels = () => {
+        const c = world.camera().position;
+        for (const { pill, d } of labelEls) {
+          const p = cityPos(d);
+          pill.style.opacity = p.x * c.x + p.y * c.y + p.z * c.z > R2 ? "1" : "0";
+        }
+      };
+      world.controls().addEventListener("change", updateLabels);
+      updateLabels();
+
+      // ---------- 主题切换：跟随 data-theme（标签颜色走 CSS） ----------
       let theme = currentTheme();
       new MutationObserver(() => {
         const next = currentTheme();
@@ -150,7 +177,6 @@
         const p = PALETTES[theme];
         world.pointColor(() => p.dots);
         world.arcColor(() => p.arc);
-        world.labelColor(() => p.label);
         world.atmosphereColor(p.atmosphere);
         mat.color.set(p.sphere);
         if (mat.emissive) mat.emissive.set(p.sphere);
@@ -159,9 +185,11 @@
         attributeFilter: ["data-theme"],
       });
 
-      // ---------- 语言切换：城市标签跟随 ----------
+      // ---------- 语言切换：更新胶囊文字 ----------
       document.addEventListener("elara:lang", () => {
-        world.labelText((d) => (curLang() === "zh" ? d.zh : d.en));
+        for (const { pill, d } of labelEls) {
+          pill.textContent = curLang() === "zh" ? d.zh : d.en;
+        }
       });
 
       // ---------- 窗口缩放 ----------

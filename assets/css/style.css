@@ -757,11 +757,45 @@ img {
 
 .globe-inner #globeViz {
   margin: 12px auto 8px;
+  position: relative;
+  overflow: hidden;
 }
 
+/* 强制 canvas 显示尺寸 = 容器尺寸（修复 Retina dpr=2 下按缓冲尺寸放大溢出） */
 .globe-inner #globeViz canvas {
   display: block;
-  margin: 0 auto;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 城市胶囊标签（DOM 元素，中英文都清晰） */
+.globe-city {
+  transform: translate(-50%, -135%);
+  background: rgba(28, 24, 19, 0.88);
+  color: #f5ecd9;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.globe-city.hub {
+  background: #d0342c;
+  color: #fff;
+}
+
+[data-theme="dark"] .globe-city {
+  background: rgba(46, 44, 52, 0.9);
+  color: #f5ecd9;
+}
+
+[data-theme="dark"] .globe-city.hub {
+  background: #d0342c;
+  color: #fff;
 }
 
 .globe-inner p {
