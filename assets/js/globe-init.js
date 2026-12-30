@@ -52,21 +52,21 @@
     endLng: c.lng,
   }));
 
-  // ---------- 主题配色（暗红球体 + 米色光晕，两种主题统一） ----------
+  // ---------- 主题配色（跟随深浅主题） ----------
   const PALETTES = {
     dark: {
-      sphere: "#6b1a15",
-      dots: "#ecdcc0",
-      atmosphere: "#e9d9b8",
-      label: "#f5ecd9",
-      arc: "#f2e7cf",
+      sphere: "#10131c",
+      dots: "#9aa3b8",
+      atmosphere: "#536dfe",
+      label: "#f5f2ea",
+      arc: "#d0342c",
     },
     light: {
-      sphere: "#6b1a15",
-      dots: "#ecdcc0",
-      atmosphere: "#e9d9b8",
-      label: "#f5ecd9",
-      arc: "#f2e7cf",
+      sphere: "#d8d1c3",
+      dots: "#4a4338",
+      atmosphere: "#d0342c",
+      label: "#231f19",
+      arc: "#b02c25",
     },
   };
   const currentTheme = () =>
@@ -114,11 +114,11 @@
         .labelLng((d) => d.lng)
         .labelText((d) => (curLang() === "zh" ? d.zh : d.en))
         .labelColor(() => PALETTES[currentTheme()].label)
-        .labelSize(1.8)
-        .labelDotRadius((d) => (d.hub ? 0.45 : 0.36))
+        .labelSize(2.4)
+        .labelDotRadius((d) => (d.hub ? 0.5 : 0.4))
         .labelDotOrientation("bottom")
         .labelResolution(4)
-        .labelAltitude(0.008)
+        .labelAltitude(0.012)
         .arcsData(ARCS)
         .arcColor(() => PALETTES[currentTheme()].arc)
         .arcStroke(0.42)
@@ -137,6 +137,9 @@
       world.controls().enableZoom = false;
       world.controls().autoRotate = !reduced;
       world.controls().autoRotateSpeed = 0.32;
+
+      // 初始视角对准中国区域，杭州/东京/新加坡标签一打开就可见
+      world.pointOfView({ lat: 26, lng: 112, altitude: 2.4 });
 
       // ---------- 主题切换：跟随 data-theme ----------
       let theme = currentTheme();
