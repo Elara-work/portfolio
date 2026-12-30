@@ -898,6 +898,26 @@ img {
   margin-bottom: 24px;
 }
 
+/* 常见问题（服务页，靠左对齐） */
+.faq-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
 /* ============================================
    服务流程工作流
    ============================================ */

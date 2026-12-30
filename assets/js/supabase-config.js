@@ -15,3 +15,7 @@ const SUPABASE_URL = "https://dlptgcfvdkoyxykupocr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XoSWmM6OpdqcGHK1HPrNrQ_Op9nmccF";
 
 const SUPABASE_READY = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+// 管理员邮箱（可在订单管理页 admin.html 查看全站订单）
+// 必须与 Supabase 里 get_all_orders 函数中的邮箱一致
+const ADMIN_EMAIL = "elarazxt@gmail.com";
