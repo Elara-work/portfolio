@@ -81,24 +81,52 @@
   el.style.height = size() + "px";
 
   // ---------- 初始化 ----------
+  // WebGL 可用性预检
+  function webglOK() {
+    try {
+      const c = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    } catch (e) {
+      return false;
+    }
+  }
+  function showGlobeFallback(reason) {
+    console.warn("[globe] 初始化失败：" + reason);
+    el.innerHTML = "";
+    const tip = document.createElement("p");
+    tip.className = "globe-fallback";
+    tip.textContent = curLang() === "zh"
+      ? "3D 地球在此浏览器暂时无法展示。请开启浏览器硬件加速，或更换最新版 Chrome / Edge / Safari 后重试。"
+      : "The 3D globe can't run in this browser. Please enable hardware acceleration or try an up-to-date Chrome / Edge / Safari.";
+    el.appendChild(tip);
+  }
+
   fetch("assets/data/land-110m.json")
-    .then((r) => r.json())
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then((topo) => {
-      const land = topojson.feature(topo, topo.objects.land).features;
-
-      // 2.2° 网格采样陆地点（约 4000 个）
-      const dots = [];
-      for (let lat = -84; lat <= 84; lat += 2.2) {
-        for (let lng = -180; lng < 180; lng += 2.2) {
-          if (inLand(lng, lat, land)) dots.push({ lat, lng });
-        }
+      if (!webglOK()) {
+        showGlobeFallback("WebGL 不可用");
+        return;
       }
+      try {
+        const land = topojson.feature(topo, topo.objects.land).features;
 
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const p0 = PALETTES[currentTheme()];
-      const labelEls = [];
+        // 2.2° 网格采样陆地点（约 4000 个）
+        const dots = [];
+        for (let lat = -84; lat <= 84; lat += 2.2) {
+          for (let lng = -180; lng < 180; lng += 2.2) {
+            if (inLand(lng, lat, land)) dots.push({ lat, lng });
+          }
+        }
 
-      const world = Globe({ width: size(), height: size() })(el);
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const p0 = PALETTES[currentTheme()];
+        const labelEls = [];
+
+        const world = Globe({ width: size(), height: size() })(el);
 
       world
         .backgroundColor("rgba(0,0,0,0)")
@@ -199,8 +227,12 @@
         el.style.height = s + "px";
         world.width(s).height(s);
       });
+      } catch (e) {
+        showGlobeFallback(e && e.message ? e.message : "未知错误");
+        return;
+      }
     })
-    .catch(() => {
-      /* 陆地数据加载失败时静默，不影响页面其余部分 */
+    .catch((e) => {
+      showGlobeFallback(e && e.message ? e.message : "陆地数据加载失败");
     });
 })();

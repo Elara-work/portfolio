@@ -798,6 +798,19 @@ img {
   color: #fff;
 }
 
+/* 地球加载失败的降级提示 */
+.globe-fallback {
+  margin: 24px auto 8px;
+  padding: 16px 24px;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
 .globe-inner p {
   color: var(--text-muted);
   font-size: 0.95rem;
