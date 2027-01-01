@@ -151,7 +151,11 @@ function renderCase() {
         ? `<div class="gallery-grid">${s.gallery
             .map(
               (g) =>
-                `<figure><div class="img-placeholder" style="background:${g.gradient}">${g.label}</div><figcaption>${g.label}</figcaption></figure>`
+                `<figure>${
+                  g.image
+                    ? `<div class="img-frame"><img src="assets/img/${g.image}" alt="${g.label}" loading="lazy"></div>`
+                    : `<div class="img-placeholder" style="background:${g.gradient}">${g.label}</div>`
+                }<figcaption>${g.label}</figcaption></figure>`
             )
             .join("")}</div>`
         : "";

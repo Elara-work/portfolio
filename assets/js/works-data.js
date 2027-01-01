@@ -202,10 +202,10 @@ const WORKS = [
   {
     id: "elara-business-card",
     category: "card",
-    date: "2026-12-08",
-    year: "2026",
+    date: "2027-01-01",
+    year: "2027",
     featured: true,
-    cover: { image: "work-card.jpg" },
+    cover: { image: "work-card-2027.jpg" },
     tags: { zh: ["名片", "特种纸"], en: ["Business Card", "Specialty Paper"] },
     meta: {
       client: { zh: "个人项目 · 已安排印刷", en: "Personal · Printed" },
@@ -214,36 +214,36 @@ const WORKS = [
     zh: {
       title: "ELARA 个人名片",
       summary:
-        "一张自己用的名片，也是定制印刷服务的样品：正反两面、特种纸印刷，含打样对比记录。",
+        "一张自己用的名片，也是定制印刷服务的样品：灰棕双面设计，星球标志贯穿正反，90×54mm 特种纸印刷。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "名片是接设计活时递出去的第一张脸，索性把「设计 + 印刷」这条服务线也演示在名片本身上：正面品牌信息，反面联系方式（电话 138 0000 0000、地址为虚拟占位，用于示例展示）。",
+            "名片是接设计活时递出去的第一张脸，索性把「设计 + 印刷」这条服务线也演示在名片本身上：正面左侧品牌竖色块、右侧信息区（姓名 / 电话 / 地址为示例占位），背面满版品牌宣言。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "正面只用两个字重：品牌名大字、职位小字，陶土橙是唯一的强调色。背面联系方式全部左对齐一条线，方便扫读。纸张选了 350g 特种纸，裸边裁切。",
+            "正面左侧 30% 灰棕色块承载星球标志与 ELARA 字标，右侧米白纸色留出呼吸感，信息行配圆形小图标方便扫读；背面同一灰棕满版居中，星环标志 + DESIGN · PRINT 小字 + 品牌标语「设计大于创意，创意大于灵感」。正反两面共用一套米白 × 灰棕配色，字体全部大写。",
           ],
         },
         {
           heading: "视觉呈现",
           paras: [
-            "成品实拍与打样对比。打样阶段重点校了橙色的饱和度——屏幕上看着正，纸上偏暗，最后把网点降了 5%。",
+            "90×54mm 标准尺寸，正反两面成品设计如图。打样阶段重点校灰棕的灰度——屏幕上偏暖，纸上偏灰，微调后与预期一致。",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
-              label: "成品实拍占位 · 待替换",
+              image: "work-card-2027.jpg",
+              label: "正面 / 背面 · 成品设计",
             },
           ],
         },
         {
           heading: "结果与反思",
           paras: [
-            "成品手感很好，已经实际使用。反思：特纸印刷的色彩管理比铜版纸更不稳定，重要项目一定要留出至少一轮打样时间。",
+            "成品手感很好，已经实际使用，也是订单流程里名片模板的初始化样式。反思：特纸印刷的色彩管理比铜版纸更不稳定，重要项目一定要留出至少一轮打样时间。",
           ],
         },
       ],
@@ -251,36 +251,36 @@ const WORKS = [
     en: {
       title: "ELARA Personal Business Card",
       summary:
-        "My own business card, doubling as a sample for the custom printing service: two-sided, printed on specialty stock, with proofing notes.",
+        "My own business card, doubling as a sample for the custom printing service: taupe two-sided design with a planet mark carried across front and back, 90×54mm on specialty stock.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "A business card is the first thing you hand over, so I made it demonstrate the design-plus-printing service itself: brand info on the front, contact details on the back (phone 138 0000 0000 and address are fictional placeholders).",
+            "A business card is the first thing you hand over, so I made it demonstrate the design-plus-printing service itself: a vertical brand block on the front left with an info panel on the right (name / phone / address are sample placeholders), and a full-bleed brand statement on the back.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "Only two type weights on the front: big brand name, small role. Terracotta as the single accent. Back-side contacts left-aligned in one line for scannability. Stock: 350g specialty paper, trimmed edges.",
+            "The front reserves a 30% taupe block for the planet mark and ELARA wordmark, while the cream paper area keeps room to breathe — each info row gets a small round icon for scannability. The back repeats the same taupe full-bleed with the orbit mark, DESIGN · PRINT letterspaced caption and the tagline. One cream × taupe palette across both sides, all caps throughout.",
           ],
         },
         {
           heading: "Final Visuals",
           paras: [
-            "Final shots and proofing comparison. The proof stage focused on orange saturation — it looked right on screen but darker on paper, so the dot gain was reduced by 5%.",
+            "90×54mm standard size, both sides shown as produced. The proof stage focused on the gray balance of the taupe — warmer on screen, grayer on paper — settled after one adjustment.",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
-              label: "Final shot placeholder",
+              image: "work-card-2027.jpg",
+              label: "Front / Back · Final design",
             },
           ],
         },
         {
           heading: "Outcome & Reflection",
           paras: [
-            "The cards feel great and are in daily use. Reflection: color management on specialty stock is less predictable than coated paper — always budget at least one proofing round.",
+            "The cards feel great and are in daily use, and this design is now the default business-card template in the ordering flow. Reflection: color management on specialty stock is less predictable than coated paper — always budget at least one proofing round.",
           ],
         },
       ],

@@ -160,10 +160,10 @@ function renderStep2() {
     ${
       isCard
         ? `<div class="style-picker"><span>${t("wf.s2.style")}</span>
-        ${["dark", "light", "mint"]
+        ${["taupe", "dark", "light"]
           .map(
             (s) =>
-              `<button class="style-chip ${(o.cardStyle || "dark") === s ? "selected" : ""}" data-style="${s}">${t("wf.s2.style_" + s)}</button>`
+              `<button class="style-chip ${(o.cardStyle || "taupe") === s ? "selected" : ""}" data-style="${s}">${t("wf.s2.style_" + s)}</button>`
           )
           .join("")}
     </div>`
@@ -236,42 +236,77 @@ function showPreview(f) {
 
   // 名片模板：按参考图复刻的三种排版
   if (w.id === "elara-business-card") {
-    const rows = f.contact
-      ? f.contact.split(/[\/;；,，\n]+/).map((s) => s.trim()).filter(Boolean)
-      : ["elarazxt@gmail.com", "138 0000 0000", "www.elara-design.work", "杭州市设计路88号"];
-    const ic = (r) =>
-      /@|邮|mail/i.test(r) ? "✉" : /www|http|站|web/i.test(r) ? "◎" : /\d{3}|电话|手机/.test(r) ? "✆" : "◉";
-    const style = o.cardStyle || "dark";
-    const rowsHtml = rows
-      .map((r) => `<div class="bc-row"><span>${r}</span><i>${ic(r)}</i></div>`)
-      .join("");
-    const tag = `<span class="bc-tag">TEMPLATE · ${w.id}</span>`;
+    // 复刻 2027 版名片设计：正面左侧品牌竖色块 + 右侧信息区，背面满版品牌区
+    const style = o.cardStyle || "taupe";
+    const SCHEMES = {
+      taupe: { bg: "#a49487", paper: "#f7f3ec", ink: "#5c5248", sub: "rgba(255,255,255,.75)" },
+      dark:  { bg: "#3d3a36", paper: "#f4efe7", ink: "#4a453f", sub: "rgba(255,255,255,.7)" },
+      light: { bg: "#e3d9cb", paper: "#fbf8f2", ink: "#5c5248", sub: "rgba(255,255,255,.8)" },
+    };
+    const sc = SCHEMES[style] || SCHEMES.taupe;
 
-    let html;
-    if (style === "dark") {
-      html = `
-        <div class="bc bc--dark">
-          <div class="bc-left">
-            <svg class="bc-mark" viewBox="0 0 24 24"><path d="M12 2.5 L21.5 21 H2.5 Z" fill="#E3A63B"/><path d="M12 9.5 L17 19 H7 Z" fill="#111"/></svg>
-            <span class="bc-word">ELARA</span>
+    // 星球标志（正面竖色块 + 背面共用）
+    const planet = (size) => `
+      <svg viewBox="0 0 48 48" style="width:${size}px;height:${size}px" aria-hidden="true">
+        <ellipse cx="24" cy="26" rx="15.5" ry="5.2" fill="none" stroke="#fff" stroke-width="1.4" transform="rotate(-24 24 26)"/>
+        <circle cx="24" cy="26" r="6" fill="#fff"/>
+        <path d="M37 6.5 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5 z" fill="#fff"/>
+        <circle cx="12" cy="10" r="1.3" fill="#fff"/>
+      </svg>`;
+
+    // 信息行：姓名 + 从联系方式里识别电话/地址/邮箱/网址
+    const lines = f.contact
+      ? f.contact.split(/[\/;；,，\n]+/).map((s) => s.trim()).filter(Boolean)
+      : ["188 8888 8888", "上海市浦东新区财富路88号"];
+    const tel = lines.find((r) => (r.match(/\d/g) || []).length >= 7 && !/@|www/i.test(r)) || "";
+    const add = lines.find((r) => /[\u4e00-\u9fff]/.test(r) && r !== tel) || "";
+    const web = lines.find((r) => /www\.|http/i.test(r)) || "";
+    const mail = lines.find((r) => /@/.test(r) && !/www\.|http/i.test(r)) || "";
+    const rows = [
+      { icon: "user", text: `NAME: ${f.title}` },
+      tel ? { icon: "tel", text: `TEL: ${tel}` } : null,
+      add ? { icon: "pin", text: `ADD: ${add}` } : null,
+      mail ? { icon: "mail", text: mail } : null,
+      web ? { icon: "web", text: web } : null,
+      ...lines.filter((r) => r !== tel && r !== add && r !== web && r !== mail && !/NAME/i.test(r)).map((r) => ({ icon: "dot", text: r })),
+    ].filter(Boolean);
+    const ICONS = {
+      user: '<circle cx="12" cy="9" r="3.6"/><path d="M5.5 19c1.3-3.4 3.7-4.8 6.5-4.8s5.2 1.4 6.5 4.8"/>',
+      tel: '<path d="M7 4h4l1.6 4.2-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L22 15v4a1.8 1.8 0 0 1-2 1.8C11.6 20.2 3.8 12.4 3.2 6A1.8 1.8 0 0 1 5 4z" transform="scale(.82) translate(2.5 2.5)"/>',
+      pin: '<path d="M12 3.5a6 6 0 0 1 6 6c0 4.4-6 10.5-6 10.5S6 13.9 6 9.5a6 6 0 0 1 6-6z"/><circle cx="12" cy="9.5" r="2.2" fill="#fff" stroke="none"/>',
+      mail: '<rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M4.5 7.5 12 13l7.5-5.5"/>',
+      web: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.2 2.6 13.8 0 16M12 4c-2.6 2.2-2.6 13.8 0 16"/>',
+      dot: '<circle cx="12" cy="12" r="4"/>',
+    };
+    const rowsHtml = rows
+      .map(
+        (r) => `
+        <div class="bcv-row">
+          <span class="bcv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[r.icon]}</svg></span>
+          <span class="bcv-text">${r.text}</span>
+        </div>`
+      )
+      .join("");
+
+    document.getElementById("previewBox").innerHTML = `
+      <div class="bcv" style="--bcv-bg:${sc.bg};--bcv-paper:${sc.paper};--bcv-ink:${sc.ink};--bcv-sub:${sc.sub}">
+        <div class="bcv-card">
+          <div class="bcv-band">
+            ${planet(40)}
+            <span class="bcv-word">ELARA</span>
+            <span class="bcv-band-sub">${f.sub || "DESIGN STUDIO"}</span>
           </div>
-          <div class="bc-right">
-            <div class="bc-name">${f.title}</div>
-            ${f.sub ? `<div class="bc-role">${f.sub}</div>` : ""}
-            <div class="bc-rows">${rowsHtml}</div>
-          </div>
-          ${tag}
-        </div>`;
-    } else {
-      html = `
-        <div class="bc bc--${style}">
-          <div class="bc-hello">Elara</div>
-          <div class="bc-qr">${qrSvg()}</div>
-          <div class="bc-side">${rowsHtml}</div>
-          ${tag}
-        </div>`;
-    }
-    document.getElementById("previewBox").innerHTML = html;
+          <div class="bcv-info">${rowsHtml}</div>
+          <i class="bcv-tag">FRONT</i>
+        </div>
+        <div class="bcv-card bcv-back">
+          ${planet(58)}
+          <span class="bcv-word2">ELARA</span>
+          <span class="bcv-sub2">DESIGN <i>·</i> PRINT</span>
+          <span class="bcv-slogan">${lang === "zh" ? "设计大于创意，创意大于灵感" : "Design beyond creativity, creativity beyond inspiration"}</span>
+          <i class="bcv-tag">BACK</i>
+        </div>
+      </div>`;
   } else {
     document.getElementById("previewBox").innerHTML = `
       <div class="tpl-preview" style="background-image:linear-gradient(rgba(20,15,10,.35),rgba(20,15,10,.55)),url('assets/img/${w.cover.image}')">

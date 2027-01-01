@@ -1250,191 +1250,164 @@ img {
   text-transform: uppercase;
 }
 
-/* 名片模板排版（按参考图复刻） */
-.bc {
+/* 名片模板排版（复刻 2027 版：正面左品牌竖块+右信息区，背面满版品牌区） */
+.bcv {
   margin-top: 18px;
-  aspect-ratio: 5 / 3;
-  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 460px;
+}
+
+.bcv-card {
+  aspect-ratio: 90 / 54;
+  border-radius: 12px;
   position: relative;
   overflow: hidden;
+  display: flex;
   font-family: "Futura", "Avenir Next", "Century Gothic", "Poppins", "PingFang SC", "Microsoft YaHei", sans-serif;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
 }
 
-.bc-tag {
+.bcv-tag {
   position: absolute;
-  top: 9px;
-  right: 12px;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.4;
-  color: #888;
+  top: 7px;
+  right: 10px;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 99px;
+  padding: 2px 8px;
 }
 
-/* —— 深色版：左 Logo 栏 + 右姓名/职位/联系 —— */
-.bc--dark {
-  background: #111;
+/* 正面 */
+.bcv > .bcv-card:not(.bcv-back) {
+  background: var(--bcv-paper);
+}
+
+.bcv-band {
+  flex: 0 0 29%;
+  background: var(--bcv-bg);
   color: #fff;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 7% 8%;
+  justify-content: center;
   gap: 7%;
+  padding: 4%;
 }
 
-.bc-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  flex: 0 0 22%;
-}
-
-.bc-mark {
-  width: clamp(30px, 7vw, 46px);
-  height: auto;
-}
-
-.bc-word {
-  letter-spacing: 0.32em;
-  text-indent: 0.32em;
+.bcv-word {
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
   font-weight: 600;
-  font-size: clamp(0.78rem, 2.2vw, 1.15rem);
+  font-size: clamp(0.8rem, 2.4vw, 1.05rem);
 }
 
-.bc-right {
+.bcv-band-sub {
+  font-size: clamp(0.42rem, 1.1vw, 0.5rem);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--bcv-sub);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.bcv-info {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6%;
+  padding: 5% 7%;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
 }
 
-.bc-name {
-  font-size: clamp(1.15rem, 3.6vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.bc-role {
-  color: #e3a63b;
-  font-size: clamp(0.8rem, 2vw, 1rem);
-  margin-top: 2px;
-  margin-bottom: 7%;
-}
-
-.bc-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 5.5%;
-}
-
-.bc-row {
+.bcv-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: clamp(0.72rem, 1.9vw, 0.92rem);
+  gap: 9px;
+  min-width: 0;
 }
 
-.bc-row span {
-  color: #f0ede7;
+.bcv-ico {
+  flex: 0 0 auto;
+  width: clamp(20px, 5.5%, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bcv-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bcv-ico svg {
+  width: 62%;
+  height: 62%;
+}
+
+.bcv-text {
+  font-size: clamp(0.68rem, 1.9vw, 0.85rem);
+  color: var(--bcv-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bc-row i {
-  font-style: normal;
-  flex: 0 0 auto;
-  width: 1.9em;
-  height: 1.9em;
-  border-radius: 0.45em;
-  display: flex;
+/* 背面 */
+.bcv-back {
+  background: var(--bcv-bg);
+  color: #fff;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 0.88em;
-}
-
-.bc--dark .bc-row i {
-  background: #e3a63b;
-  color: #fff;
-}
-
-/* —— 浅色版：渐变手写体 + 左下二维码 + 右侧联系行 —— */
-.bc--light {
-  background: #fff;
-  border: 1px solid #ececec;
-}
-
-.bc-hello {
-  position: absolute;
-  top: 9%;
-  left: 9%;
-  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
-  font-weight: 700;
-  font-style: italic;
-  background: linear-gradient(100deg, #f26552, #f2a54a, #4aa9e8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.bc-qr {
-  position: absolute;
-  left: 9%;
-  bottom: 10%;
-  width: 21%;
-  max-width: 92px;
-  border-radius: 8px;
-  overflow: hidden;
-  line-height: 0;
-  background: #fff;
+  gap: 4%;
   padding: 4%;
 }
 
-.bc-qr svg {
+.bcv-word2 {
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 3.6vw, 1.7rem);
+}
+
+.bcv-sub2 {
+  font-size: clamp(0.5rem, 1.4vw, 0.62rem);
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--bcv-sub);
+}
+
+.bcv-sub2 i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.bcv-slogan {
+  font-size: clamp(0.6rem, 1.7vw, 0.78rem);
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2%;
+}
+
+/* 案例详情：真实图片 */
+.img-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efe9df;
+}
+
+.img-frame img {
   width: 100%;
-  height: auto;
-}
-
-.bc-side {
-  position: absolute;
-  right: 9%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 56%;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  align-items: flex-end;
-}
-
-.bc-side .bc-row {
-  width: 100%;
-}
-
-.bc--light .bc-row span {
-  color: #4a463f;
-}
-
-.bc--light .bc-row i {
-  background: #1c1a17;
-  color: #fff;
-}
-
-/* —— 薄荷版 —— */
-.bc--mint {
-  background: linear-gradient(135deg, #57bd95, #79d3ae);
-  color: #fff;
-}
-
-.bc--mint .bc-row span {
-  color: #fff;
-}
-
-.bc--mint .bc-row i {
-  background: #fff;
-  color: #2e7d5f;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* 名片排版风格切换 */
