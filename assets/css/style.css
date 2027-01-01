@@ -1395,6 +1395,49 @@ img {
   margin-top: 2%;
 }
 
+/* 上传的标志：固定 20×20mm（名片宽 90mm → 22%），居中于左侧色块 */
+.bcv-logo {
+  width: 76%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+}
+
+/* 标志上传控件 */
+.logo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.logo-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-file input[type="file"] {
+  font-size: 0.8rem;
+  max-width: 100%;
+}
+
+.logo-tip {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.logo-remove {
+  border: none;
+  background: none;
+  color: var(--logo-accent, #d0342c);
+  cursor: pointer;
+  font-size: 0.72rem;
+  padding: 0;
+  text-decoration: underline;
+}
+
 /* 案例详情：真实图片 */
 .img-frame {
   aspect-ratio: 4 / 3;

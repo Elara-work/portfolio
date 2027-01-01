@@ -243,7 +243,7 @@ const WORKS = [
         {
           heading: "结果与反思",
           paras: [
-            "成品手感很好，已经实际使用，也是订单流程里名片模板的初始化样式。反思：特纸印刷的色彩管理比铜版纸更不稳定，重要项目一定要留出至少一轮打样时间。",
+            "特种纸手感更优，铜版纸价格便宜，可以根据自身需求进行纸张选择，需要精致的建议选择特种纸。",
           ],
         },
       ],
@@ -280,7 +280,7 @@ const WORKS = [
         {
           heading: "Outcome & Reflection",
           paras: [
-            "The cards feel great and are in daily use, and this design is now the default business-card template in the ordering flow. Reflection: color management on specialty stock is less predictable than coated paper — always budget at least one proofing round.",
+            "Specialty stock feels better while coated stock costs less — choose by your needs. For a premium finish, we recommend specialty stock.",
           ],
         },
       ],

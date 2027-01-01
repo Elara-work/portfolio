@@ -170,9 +170,19 @@ function renderStep2() {
         : ""
     }
     <div class="wf-form">
-      <label><span>${t("wf.s2.f.title")}</span><input id="fTitle" value="${f.title || ""}"></label>
+    ${
+      isCard
+        ? `<label><span>${t("wf.s2.f.name")}</span><input id="fName" value="${f.name || f.title || ""}"></label>
+      <label><span>${t("wf.s2.f.tel")}</span><input id="fTel" value="${f.tel || ""}" placeholder="188 8888 8888"></label>
+      <label><span>${t("wf.s2.f.add")}</span><input id="fAdd" value="${f.add || ""}" placeholder="上海市浦东新区财富路88号"></label>
+      <div class="logo-upload">
+        <label class="logo-file"><span>${t("wf.s2.logo")}</span><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <span class="logo-tip">${t("wf.s2.logoTip")}${o.logo ? ` <button class="logo-remove" id="logoRemove">${t("wf.s2.logoRemove")}</button>` : ""}</span>
+      </div>`
+        : `<label><span>${t("wf.s2.f.title")}</span><input id="fTitle" value="${f.title || ""}"></label>
       <label><span>${t("wf.s2.f.sub")}</span><input id="fSub" value="${f.sub || ""}"></label>
-      <label><span>${t("wf.s2.f.contact")}</span><input id="fContact" value="${f.contact || ""}"></label>
+      <label><span>${t("wf.s2.f.contact")}</span><input id="fContact" value="${f.contact || ""}"></label>`
+    }
     </div>
     <div id="previewBox"></div>
     <div class="wf-actions">
@@ -195,15 +205,67 @@ function renderStep2() {
     };
   });
 
-  document.getElementById("genBtn").onclick = () => {
-    const fields = {
-      title: document.getElementById("fTitle").value.trim(),
-      sub: document.getElementById("fSub").value.trim(),
-      contact: document.getElementById("fContact").value.trim(),
+  // 标志上传（名片）：读入 → 等比缩到 480px 内 → 存 localStorage
+  const logoFile = document.getElementById("logoFile");
+  if (logoFile) {
+    logoFile.onchange = () => {
+      const file = logoFile.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/") || file.size > 4 * 1024 * 1024)
+        return alert(t("wf.s2.logoInvalid"));
+      const finish = (dataUrl) => {
+        saveOrder({ logo: dataUrl });
+        renderStep(2);
+      };
+      if (file.type === "image/svg+xml") {
+        const rd = new FileReader();
+        rd.onload = () => finish(rd.result);
+        rd.readAsDataURL(file);
+        return;
+      }
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 480 / Math.max(img.width, img.height));
+          const cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(img.width * scale));
+          cv.height = Math.max(1, Math.round(img.height * scale));
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          finish(cv.toDataURL("image/png"));
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
     };
+    const rm = document.getElementById("logoRemove");
+    if (rm)
+      rm.onclick = () => {
+        saveOrder({ logo: null });
+        renderStep(2);
+      };
+  }
+
+  document.getElementById("genBtn").onclick = () => {
     const o2 = getOrder();
     if (!o2.tpl) return alert(t("wf.s2.needTemplate"));
-    if (!fields.title) return alert(t("wf.s2.needTitle"));
+    let fields;
+    if (o2.tpl === "elara-business-card") {
+      fields = {
+        name: (document.getElementById("fName")?.value || "").trim(),
+        tel: (document.getElementById("fTel")?.value || "").trim(),
+        add: (document.getElementById("fAdd")?.value || "").trim(),
+        sub: f.sub || "",
+      };
+      if (!fields.name) return alert(t("wf.s2.needTitle"));
+    } else {
+      fields = {
+        title: (document.getElementById("fTitle")?.value || "").trim(),
+        sub: (document.getElementById("fSub")?.value || "").trim(),
+        contact: (document.getElementById("fContact")?.value || "").trim(),
+      };
+      if (!fields.title) return alert(t("wf.s2.needTitle"));
+    }
     saveOrder({ fields, preview: true });
     showPreview(fields);
   };
@@ -254,21 +316,18 @@ function showPreview(f) {
         <circle cx="12" cy="10" r="1.3" fill="#fff"/>
       </svg>`;
 
-    // 信息行：姓名 + 从联系方式里识别电话/地址/邮箱/网址
-    const lines = f.contact
-      ? f.contact.split(/[\/;；,，\n]+/).map((s) => s.trim()).filter(Boolean)
-      : ["188 8888 8888", "上海市浦东新区财富路88号"];
-    const tel = lines.find((r) => (r.match(/\d/g) || []).length >= 7 && !/@|www/i.test(r)) || "";
-    const add = lines.find((r) => /[\u4e00-\u9fff]/.test(r) && r !== tel) || "";
-    const web = lines.find((r) => /www\.|http/i.test(r)) || "";
-    const mail = lines.find((r) => /@/.test(r) && !/www\.|http/i.test(r)) || "";
+    // 信息行：姓名/电话/地址（旧格式字段自动兼容）
+    const extras = (f.contact || "").split(/[\/;；,，\n]+/).map((s) => s.trim()).filter(Boolean);
+    const tel = f.tel || extras.find((r) => (r.match(/\d/g) || []).length >= 7 && !/@|www/i.test(r)) || "";
+    const add = f.add || extras.find((r) => /[\u4e00-\u9fff]/.test(r) && r !== tel) || "";
+    const web = extras.find((r) => /www\.|http/i.test(r)) || "";
+    const mail = extras.find((r) => /@/.test(r) && !/www\.|http/i.test(r)) || "";
     const rows = [
-      { icon: "user", text: `NAME: ${f.title}` },
+      { icon: "user", text: `NAME: ${f.name || f.title || "Elara"}` },
       tel ? { icon: "tel", text: `TEL: ${tel}` } : null,
       add ? { icon: "pin", text: `ADD: ${add}` } : null,
       mail ? { icon: "mail", text: mail } : null,
       web ? { icon: "web", text: web } : null,
-      ...lines.filter((r) => r !== tel && r !== add && r !== web && r !== mail && !/NAME/i.test(r)).map((r) => ({ icon: "dot", text: r })),
     ].filter(Boolean);
     const ICONS = {
       user: '<circle cx="12" cy="9" r="3.6"/><path d="M5.5 19c1.3-3.4 3.7-4.8 6.5-4.8s5.2 1.4 6.5 4.8"/>',
@@ -292,7 +351,7 @@ function showPreview(f) {
       <div class="bcv" style="--bcv-bg:${sc.bg};--bcv-paper:${sc.paper};--bcv-ink:${sc.ink};--bcv-sub:${sc.sub}">
         <div class="bcv-card">
           <div class="bcv-band">
-            ${planet(40)}
+            ${o.logo ? `<img class="bcv-logo" src="${o.logo}" alt="logo">` : planet(40)}
             <span class="bcv-word">ELARA</span>
             <span class="bcv-band-sub">${f.sub || "DESIGN STUDIO"}</span>
           </div>
