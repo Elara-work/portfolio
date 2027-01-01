@@ -271,7 +271,8 @@ function renderStep2() {
     showPreview(fields);
   };
   document.getElementById("okBtn").onclick = () => {
-    saveOrder({ step2Done: true });
+    // 重新定稿即开始新订单流程：清掉上次打样/支付残留
+    saveOrder({ step2Done: true, step3Done: null, proofs: null, order: null, pay: null });
     openStep(3);
   };
 
@@ -424,7 +425,8 @@ function renderStep3() {
   document.getElementById("proofSubmit").onclick = () => {
     const ids = [...body.querySelectorAll(".proof-item input:checked")].map((c) => c.value);
     if (!ids.length) return alert(t("wf.s3.pickOne"));
-    saveOrder({ proofs: ids, step3Done: true });
+    // 清掉上一次订单的支付残留，04 才会显示计价表单
+    saveOrder({ proofs: ids, step3Done: true, pay: null });
     openStep(4);
   };
 }
@@ -517,7 +519,7 @@ function renderStep4() {
       sizeId: size,
       paperId: paper,
       qty,
-      title: o2.fields?.title || "",
+      title: o2.fields?.name || o2.fields?.title || "",
     };
     saveOrder({
       pay: { no: newOrder.no, total, paidAt: newOrder.paidAt },
