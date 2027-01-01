@@ -382,6 +382,95 @@ const WORKS = [
     },
   },
   {
+    id: "elara-flyer",
+    category: "poster",
+    date: "2027-01-01",
+    year: "2027",
+    featured: false,
+    cover: { image: "work-flyer-2027.jpg" },
+    tags: { zh: ["单页", "品牌宣传"], en: ["Flyer", "Brand Promotion"] },
+    meta: {
+      client: { zh: "个人项目 · 已安排印刷", en: "Personal · Printed" },
+      role: { zh: "设计 + 印刷", en: "Design + Printing" },
+    },
+    zh: {
+      title: "ELARA 宣传单页",
+      summary:
+        "一张双面宣传单页：正面讲服务与作品，背面整幅实景照片承载品牌主张，210×285mm 印刷尺寸。",
+      sections: [
+        {
+          heading: "项目背景",
+          paras: [
+            "宣传单页是线下触达的第一媒介。这张单页把 Elara 的服务、作品与品牌主张压进一张纸：正面米白底做信息分区，背面整幅暖木实景照片留给品牌情绪，一页两面，各司其职。",
+          ],
+        },
+        {
+          heading: "设计思路",
+          paras: [
+            "正面顶部是品牌区（星球标志 + ELARA + 「设计·印刷·灵感」），中部「设计服务」四宫格与「精选作品」图区依次排布，右侧竖排点缀「设计让生活多一点可能」；主标题「让品牌被看见，被记住」压住整页。背面白字直接压图，「好设计，让平凡的日子也闪闪发光」为视觉中心，01/02/03 三步流程与联系方式收尾。",
+            "印刷尺寸特意用 210×285mm 而不是 A4 的 210×297mm——大度 16 开裁切更省纸，比例也更修长，是单页印刷的行业常用规格。",
+          ],
+        },
+        {
+          heading: "视觉呈现",
+          paras: [
+            "210×285mm 双面成品设计如图。正面信息密度高，正文字号控制在 6pt 以上保证可读；背面文字全部压在照片暗部，保证对比度。",
+          ],
+          gallery: [
+            {
+              image: "work-flyer-2027.jpg",
+              label: "正面 / 背面 · 成品设计",
+            },
+          ],
+        },
+        {
+          heading: "结果与反思",
+          paras: [
+            "跨纸色的照片区块在打样时逐一对色，避免整体偏灰；大面积压图文字要预留网点补偿，否则深部细节容易糊。反思：单页正反两面的信息量要刻意拉开——正面给理性信息，背面给感性主张，两面都满反而失焦。",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "ELARA Promotional Flyer",
+      summary:
+        "A two-sided promotional flyer: services and works on the front, a full-bleed photo carrying the brand statement on the back, printed at 210×285mm.",
+      sections: [
+        {
+          heading: "Background",
+          paras: [
+            "A flyer is the first offline touchpoint. This one compresses Elara's services, works and brand statement into a single sheet: an off-white front for structured information, a full-bleed warm-wood photo on the back for brand emotion.",
+          ],
+        },
+        {
+          heading: "Design Thinking",
+          paras: [
+            "The front stacks a brand header (planet mark + ELARA + 'Design · Print · Inspiration'), a four-tile service grid and a selected-works strip, with a vertical accent line on the right; the headline 'Get seen, get remembered' anchors the page. The back sets white type directly over the photo, centered on 'Good design makes ordinary days shine', closing with a 01/02/03 process and contact block.",
+            "The print size is intentionally 210×285mm rather than A4's 210×297mm — the trimmed large-octavo format saves paper and gives a more elongated proportion, a common flyer standard.",
+          ],
+        },
+        {
+          heading: "Final Visuals",
+          paras: [
+            "Both sides of the 210×285mm piece as produced. Dense front copy stays above 6pt for legibility; back-side text sits over the dark areas of the photo to keep contrast.",
+          ],
+          gallery: [
+            {
+              image: "work-flyer-2027.jpg",
+              label: "Front / Back · Final design",
+            },
+          ],
+        },
+        {
+          heading: "Outcome & Reflection",
+          paras: [
+            "Photo blocks crossing the fold were color-matched one by one at proofing to prevent an overall gray cast; large over-image type needs dot-gain compensation or fine detail clogs. Reflection: deliberately split the information load — front for facts, back for feeling; filling both sides equally loses focus.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: "elara-booklet",
     category: "booklet",
     date: "2026-11-05",

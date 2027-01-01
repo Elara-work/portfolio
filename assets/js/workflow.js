@@ -27,7 +27,7 @@ function saveOrder(patch) {
 const SIZE_OPTS = [
   { id: "card", unit: 1,  zh: "名片 90×54mm",  en: "Card 90×54mm" },
   { id: "a5",   unit: 2,  zh: "A5 148×210mm",  en: "A5 148×210mm" },
-  { id: "a4",   unit: 3,  zh: "A4 210×297mm",  en: "A4 210×297mm" },
+  { id: "a4",   unit: 3,  zh: "单页 210×285mm", en: "Flyer 210×285mm" },
   { id: "book", unit: 15, zh: "画册 A4 · 12P", en: "Booklet A4 · 12P" },
 ];
 const PAPER_OPTS = [
@@ -77,7 +77,7 @@ function renderStep(n) {
 // ---------- 01 智能小助手 ----------
 const CHAT_RULES = [
   { kw: ["名片", "card"], zh: "名片是我们做得最多的品类：90×54mm 标准尺寸，特种纸或铜版纸都行，100 张起印，正常 3-5 天交货。可以告诉我你大概想印多少张、什么风格吗？", en: "Business cards are our most common item: 90×54mm, coated or specialty stock, minimum 100, delivered in 3–5 days. Roughly how many would you like, and in what style?" },
-  { kw: ["海报", "poster"], zh: "海报常用 A4 或 A5，艺术纸印刷效果最好。数量越大单价越低。需要我先看看你的海报内容是什么主题吗？", en: "Posters are usually A4 or A5, and art paper gives the best result. Larger runs lower the unit price. What's the theme of your poster?" },
+  { kw: ["海报", "poster", "单页", "传单", "flyer", "leaflet"], zh: "单页/海报常用 210×285mm 或 A5，艺术纸印刷效果最好，数量越大单价越低。需要我先看看你的内容是什么主题吗？", en: "Flyers/posters are usually 210×285mm or A5; art paper prints best, and larger runs lower the unit price. What's the theme of your piece?" },
   { kw: ["画册", "booklet"], zh: "画册支持骑马钉或胶装，常用规格是 A4 12 页。页数必须为 4 的倍数，内容多的话我们可以先排一版信息分布。", en: "Booklets can be saddle-stitched or perfect-bound, typically A4 with 12 pages. Page count must be a multiple of 4 — we can plan the page distribution first." },
   { kw: ["包装", "packaging"], zh: "包装盒从刀版设计到模切成型一条线完成。告诉我产品的大概尺寸和预算，我来推荐盒型和纸张。", en: "Packaging covers dieline design through die-cut forming. Tell me the product's rough size and budget, and I'll suggest a box type and stock." },
   { kw: ["价格", "报价", "多少钱", "price", "cost"], zh: "价格按「尺寸 × 纸张 × 数量」计算，在流程第 04 步选好参数后系统会实时算出预估费用，先不用有心理负担～", en: "Pricing = size × paper × quantity. Step 04 calculates a live estimate once you pick the specs — no pressure at all." },
