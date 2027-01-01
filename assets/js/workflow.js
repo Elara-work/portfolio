@@ -173,6 +173,7 @@ function renderStep2() {
     ${
       isCard
         ? `<label><span>${t("wf.s2.f.name")}</span><input id="fName" value="${f.name || f.title || ""}"></label>
+      <label><span>${t("wf.s2.f.co")}</span><input id="fCo" value="${f.co || f.sub || ""}" placeholder="ELARA DESIGN STUDIO"></label>
       <label><span>${t("wf.s2.f.tel")}</span><input id="fTel" value="${f.tel || ""}" placeholder="188 8888 8888"></label>
       <label><span>${t("wf.s2.f.add")}</span><input id="fAdd" value="${f.add || ""}" placeholder="上海市浦东新区财富路88号"></label>
       <div class="logo-upload">
@@ -253,9 +254,9 @@ function renderStep2() {
     if (o2.tpl === "elara-business-card") {
       fields = {
         name: (document.getElementById("fName")?.value || "").trim(),
+        co: (document.getElementById("fCo")?.value || "").trim(),
         tel: (document.getElementById("fTel")?.value || "").trim(),
         add: (document.getElementById("fAdd")?.value || "").trim(),
-        sub: f.sub || "",
       };
       if (!fields.name) return alert(t("wf.s2.needTitle"));
     } else {
@@ -353,15 +354,15 @@ function showPreview(f) {
           <div class="bcv-band">
             ${o.logo ? `<img class="bcv-logo" src="${o.logo}" alt="logo">` : planet(40)}
             <span class="bcv-word">ELARA</span>
-            <span class="bcv-band-sub">${f.sub || "DESIGN STUDIO"}</span>
+            ${f.co ? `<span class="bcv-band-sub">${f.co}</span>` : ""}
           </div>
           <div class="bcv-info">${rowsHtml}</div>
           <i class="bcv-tag">FRONT</i>
         </div>
         <div class="bcv-card bcv-back">
-          ${planet(58)}
+          ${o.logo ? `<img class="bcv-logo bcv-logo-back" src="${o.logo}" alt="logo">` : planet(58)}
           <span class="bcv-word2">ELARA</span>
-          <span class="bcv-sub2">DESIGN <i>·</i> PRINT</span>
+          ${f.co ? `<span class="bcv-sub2">${f.co}</span>` : ""}
           <span class="bcv-slogan">${lang === "zh" ? "设计大于创意，创意大于灵感" : "Design beyond creativity, creativity beyond inspiration"}</span>
           <i class="bcv-tag">BACK</i>
         </div>

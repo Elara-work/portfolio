@@ -1261,7 +1261,7 @@ img {
 
 .bcv-card {
   aspect-ratio: 90 / 54;
-  border-radius: 12px;
+  border-radius: 2px;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -1288,28 +1288,29 @@ img {
 }
 
 .bcv-band {
-  flex: 0 0 29%;
+  flex: 0 0 30%;
   background: var(--bcv-bg);
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7%;
+  gap: 9%;
   padding: 4%;
 }
 
 .bcv-word {
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
+  font-family: "Times New Roman", "Songti SC", Georgia, serif;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
   font-weight: 600;
-  font-size: clamp(0.8rem, 2.4vw, 1.05rem);
+  font-size: clamp(0.85rem, 2.7vw, 1.2rem);
 }
 
 .bcv-band-sub {
-  font-size: clamp(0.42rem, 1.1vw, 0.5rem);
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
+  font-size: clamp(0.4rem, 1vw, 0.48rem);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
   text-transform: uppercase;
   color: var(--bcv-sub);
   white-space: nowrap;
@@ -1322,21 +1323,21 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6%;
-  padding: 5% 7%;
+  gap: 7.5%;
+  padding: 6% 8%;
   min-width: 0;
 }
 
 .bcv-row {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
 }
 
 .bcv-ico {
   flex: 0 0 auto;
-  width: clamp(20px, 5.5%, 26px);
+  width: clamp(22px, 6.2%, 30px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--bcv-bg);
@@ -1346,12 +1347,12 @@ img {
 }
 
 .bcv-ico svg {
-  width: 62%;
-  height: 62%;
+  width: 58%;
+  height: 58%;
 }
 
 .bcv-text {
-  font-size: clamp(0.68rem, 1.9vw, 0.85rem);
+  font-size: clamp(0.72rem, 2vw, 0.9rem);
   color: var(--bcv-ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1365,34 +1366,31 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4%;
+  gap: 5%;
   padding: 4%;
 }
 
 .bcv-word2 {
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
+  font-family: "Times New Roman", "Songti SC", Georgia, serif;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
   font-weight: 600;
-  font-size: clamp(1.1rem, 3.6vw, 1.7rem);
+  font-size: clamp(1.3rem, 4.2vw, 2rem);
 }
 
 .bcv-sub2 {
-  font-size: clamp(0.5rem, 1.4vw, 0.62rem);
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
+  font-size: clamp(0.48rem, 1.3vw, 0.6rem);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
   color: var(--bcv-sub);
 }
 
-.bcv-sub2 i {
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.55);
-}
-
 .bcv-slogan {
-  font-size: clamp(0.6rem, 1.7vw, 0.78rem);
+  font-size: clamp(0.62rem, 1.7vw, 0.8rem);
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.9);
-  margin-top: 2%;
+  margin-top: 1.5%;
 }
 
 /* 上传的标志：固定 20×20mm（名片宽 90mm → 22%），居中于左侧色块 */
@@ -1401,6 +1399,10 @@ img {
   aspect-ratio: 1;
   object-fit: contain;
   display: block;
+}
+
+.bcv-logo-back {
+  width: 22.2%;
 }
 
 /* 标志上传控件 */
