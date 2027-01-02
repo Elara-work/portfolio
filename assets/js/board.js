@@ -32,8 +32,7 @@ async function loadMessages(sb, listBox) {
   const { data, error } = await sb
     .from("messages")
     .select("name, contact, content, created_at")
-    .order("created_at", { ascending: false })
-    .limit(50);
+    .order("created_at", { ascending: false });
   if (error) {
     listBox.innerHTML = `<p class="board-empty">${t("board.error")}</p>`;
     return;

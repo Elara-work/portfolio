@@ -50,7 +50,6 @@ const I18N = {
     "about.p2": "我关心的不只是好看的画面，而是从理解问题、寻找方向到落地的完整设计过程，每个作品都附完整复盘。",
     "about.p3": "设计之外，我爱摄影和独立项目，也喜欢一切自己动手做出来的东西。期待与全球小伙伴交流合作。",
     "footer.privacy": "隐私说明：本站仅收集注册邮箱用于订单查询，不用于其他用途，不与第三方共享。",
-    "hero.badge": "平面设计 · 个人项目",
     "hero.title": "你好，这里是 Elara",
     "hero.desc":
       "记录我的平面设计实践：从一个想法，到调研、推敲、定稿的全过程。作品不只是结果，更是思考的痕迹。",
@@ -241,7 +240,6 @@ const I18N = {
     "about.p2": "I care about more than pretty pictures: the full design process from understanding the problem and exploring directions to final delivery, with a complete retrospective for every work.",
     "about.p3": "Beyond design, I love photography and indie projects — anything handmade. Looking forward to connecting and collaborating with people around the world.",
     "footer.privacy": "Privacy: this site only collects your sign-up email for order lookup. It is not used for any other purpose nor shared with third parties.",
-    "hero.badge": "Graphic Design · Personal Projects",
     "hero.title": "Hi, I'm Elara",
     "hero.desc":
       "Documenting my graphic design practice — from an initial idea through research, iteration, and final delivery. Works are not just results, but traces of thinking.",
