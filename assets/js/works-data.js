@@ -550,85 +550,87 @@ const WORKS = [
   {
     id: "elara-packaging",
     category: "packaging",
-    date: "2026-10-18",
-    year: "2026",
+    date: "2027-01-02",
+    year: "2027",
     featured: false,
-    cover: { image: "work-packaging.jpg" },
-    tags: { zh: ["包装", "刀版"], en: ["Packaging", "Dieline"] },
+    cover: { image: "work-packaging-2027.jpg" },
+    tags: { zh: ["包装", "品牌视觉"], en: ["Packaging", "Brand Identity"] },
     meta: {
-      client: { zh: "企业定制 · 已安排印刷", en: "Corporate · Printed" },
-      role: { zh: "包装设计 / 刀版绘制", en: "Packaging / Dieline" },
+      client: { zh: "品牌包装方案", en: "Brand Packaging Suite" },
+      role: { zh: "包装设计 / 印刷统筹", en: "Packaging / Print Coordination" },
     },
     zh: {
-      title: "ELARA 产品包装盒",
+      title: "ELARA 包装方案",
       summary:
-        "一个简约风格的产品包装盒：从刀版图到模切成型一条线完成，包装同时是品牌视觉的展示面。",
+        "一套三件的包装系统：包装盒、包装袋、手提袋，米白纸色配深棕标志，让包装本身成为品牌的移动展示面。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "为小体积产品设计外包装盒。需求是「拿在手里不像快递盒」，成本控制在普通瓦楞之上、精装盒之下。",
+            "产品交付是品牌接触客户的最后一环：需要一个能装产品、能提走、还能在路上一路替品牌说话的包装组合。方案定为包装盒、包装袋、手提袋三件套。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "盒型选最常见的天地盖，把设计力气花在印刷面上：Logo + 图形标居中，大面积留白靠纸张的米色撑质感。刀版图自己绘制，交给印刷厂直接模切。",
+            "三件共用一个视觉公式：暖米白纸色打底 + 深棕星球标志与 ELARA 字标居中 + 页脚一行「设计大于创意，创意大于灵感」。不加任何多余装饰，让纸的白和印的棕自己说话；三种尺寸的构图比例保持一致，摆在一起就是成套的。",
+            "盒型与袋型按用途分工：包装盒负责保护产品，包装袋负责轻量交付，手提袋配棉绳提手负责「拿得出手」。",
           ],
         },
         {
           heading: "视觉呈现",
           paras: [
-            "成品盒实拍。模切误差比预想大 1mm 左右，Logo 因此整体往里收了 2mm。",
+            "三件成品实拍如图：包装盒、包装袋、手提袋同一标志位、同一色系，光线下的纸面质感即品牌的质感。",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #6b4a3a 0%, #2a1d16 100%)",
-              label: "刀版图占位 · 待替换",
+              image: "work-packaging-2027.jpg",
+              label: "成品实拍 · 包装盒 / 包装袋 / 手提袋",
             },
           ],
         },
         {
           heading: "结果与反思",
           paras: [
-            "包装已随产品一起交付。反思：包装是「设计要给印刷误差让路」最典型的品类，关键元素离折线和切口至少留 3mm，这条经验直接写进了我的印刷检查清单。",
+            "包装交付后反馈最直接——客户会先拍包装再拆产品。反思：手提袋的提手承重要实测，绳式提手打孔位离袋口至少 15mm 才不容易撕裂；这条已加入包装打样检查清单。",
           ],
         },
       ],
     },
     en: {
-      title: "ELARA Product Packaging Box",
+      title: "ELARA Packaging Suite",
       summary:
-        "A minimalist product box: from dieline to die-cut forming in one pipeline, where the packaging itself becomes a brand surface.",
+        "A three-piece packaging system — product box, bag and gift bag — in cream stock with a deep-brown mark, turning packaging itself into a moving brand surface.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "Outer packaging for a small product. The brief: it shouldn't feel like a shipping box, with cost between corrugated stock and a rigid box.",
+            "Delivery is the brand's last touchpoint: the client needed packaging that protects the product, carries it away, and speaks for the brand the whole way. The answer: a box, a bag and a gift bag.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "A common lid-and-base structure, with the effort spent on the printed surface: centered logo and symbol, generous whitespace carried by the cream stock. I drew the dieline myself for direct die-cutting.",
+            "All three pieces share one visual formula: warm cream stock, a centered deep-brown planet mark and ELARA wordmark, and a one-line footer — 'Design over creativity, creativity over inspiration'. No extra decoration; the paper's white and the printed brown do the talking, and the consistent composition across three sizes makes them read as a set.",
+            "Forms follow function: the box protects, the bag handles lightweight delivery, and the rope-handled gift bag is the one meant to be carried in public.",
           ],
         },
         {
           heading: "Final Visuals",
           paras: [
-            "Final box shots. Die-cut tolerance was about 1mm larger than expected, so the logo was pulled in 2mm overall.",
+            "The three finished pieces as shot: box, bag and gift bag share the same mark position and palette — the paper's texture under light is the brand's texture.",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #6b4a3a 0%, #2a1d16 100%)",
-              label: "Dieline placeholder",
+              image: "work-packaging-2027.jpg",
+              label: "Final shots · Product box / Bag / Gift bag",
             },
           ],
         },
         {
           heading: "Outcome & Reflection",
           paras: [
-            "Delivered together with the product. Reflection: packaging is the classic category where design yields to print tolerance — keep key elements at least 3mm from folds and cuts. Now part of my print checklist.",
+            "The most immediate feedback after delivery — clients photograph the packaging before opening the product. Reflection: load-test the handles; rope handles need punch holes at least 15mm below the bag rim to resist tearing. Now part of my packaging proofing checklist.",
           ],
         },
       ],
