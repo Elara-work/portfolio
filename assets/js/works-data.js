@@ -22,7 +22,7 @@ const WORKS = [
     category: "branding",
     date: "2027-01-02",
     year: "2027",
-    featured: false,
+    featured: true,
     cover: { image: "work-branding-2027.jpg" },
     tags: { zh: ["视觉识别", "印刷品"], en: ["Visual Identity", "Print"] },
     meta: {
