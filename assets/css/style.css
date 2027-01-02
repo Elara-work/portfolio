@@ -905,10 +905,32 @@ img {
   margin-bottom: 8px;
 }
 
-.service-band p {
+.service-band p.band-flow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
   color: var(--text-muted);
   font-size: 0.95rem;
-  max-width: 560px;
+  max-width: none;
+  margin: 0;
+}
+
+.service-band p.band-flow strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.service-band p.band-flow span {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .service-band p.band-flow span {
+    white-space: normal;
+  }
 }
 
 .btn {

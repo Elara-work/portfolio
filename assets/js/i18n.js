@@ -53,7 +53,6 @@ const I18N = {
     "hero.title": "你好，这里是 Elara",
     "hero.desc":
       "记录我的平面设计实践：从一个想法，到调研、推敲、定稿的全过程。作品不只是结果，更是思考的痕迹。",
-    "index.featured.title": "精选作品",
     "index.featured.more": "更多作品 →",
     "index.about.title": "关于这个网站",
     "index.about.p1":
@@ -80,9 +79,7 @@ const I18N = {
     "footer.copyright": "© 2026 Elara · 用心记录每一次设计实践",
     "nav.services": "服务",
     "index.service.title": "设计 + 印刷，一条线服务",
-    "index.service.desc":
-      "从设计定稿到成品交付不用找第二家：纸张、工艺、装订都在同一条流程里确认，先打样看实际效果，满意了再批量印刷。",
-    "index.service.cta": "了解定制印刷 →",
+    "index.service.flow": "01 需求沟通 → 02 设计定稿 → 03 打样确认 → 04 印刷交付",
     "services.page.title": "定制印刷",
     "services.page.desc":
       "设计出来的东西直接安排印刷。从需求沟通到成品交付，全流程一个人对接，不用在设计师和印刷厂之间来回传话。",
@@ -243,7 +240,6 @@ const I18N = {
     "hero.title": "Hi, I'm Elara",
     "hero.desc":
       "Documenting my graphic design practice — from an initial idea through research, iteration, and final delivery. Works are not just results, but traces of thinking.",
-    "index.featured.title": "Featured Works",
     "index.featured.more": "More works →",
     "index.about.title": "About This Site",
     "index.about.p1":
@@ -270,9 +266,7 @@ const I18N = {
     "footer.copyright": "© 2026 Elara · Documenting every design practice with care",
     "nav.services": "Services",
     "index.service.title": "Design + Printing, One Pipeline",
-    "index.service.desc":
-      "From final design to finished product without finding a second vendor: paper, finishing, and binding are all confirmed in one workflow. Proof first, print in bulk once you're satisfied.",
-    "index.service.cta": "Learn about custom printing →",
+    "index.service.flow": "01 Brief → 02 Final design → 03 Proofing → 04 Print & deliver",
     "services.page.title": "Custom Printing",
     "services.page.desc":
       "What gets designed here gets printed here. From briefing to delivery, one point of contact throughout — no relaying messages between a designer and a print shop.",
