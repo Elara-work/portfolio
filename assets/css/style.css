@@ -717,27 +717,32 @@ img {
   margin-bottom: 16px;
 }
 
+/* 联系方式：纯文字链接，无卡片框 */
 .contact-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-top: 20px;
-  max-width: 760px;
+  max-width: none;
 }
 
 .contact-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: border-color 0.2s ease;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  width: fit-content;
+  font-size: 1rem;
+  color: var(--text);
+  transition: color 0.2s ease;
 }
 
 .contact-item:hover {
-  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact-item .label {
@@ -745,8 +750,8 @@ img {
 }
 
 .contact-item .value {
-  color: var(--text-muted);
-  font-size: 0.92rem;
+  color: inherit;
+  font-size: inherit;
 }
 
 /* 全球服务范围（关于页）：地球居中 */
