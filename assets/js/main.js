@@ -191,3 +191,34 @@ document.addEventListener("DOMContentLoaded", () => {
   if (langBtn) langBtn.addEventListener("click", toggleLang);
   if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
 });
+
+// ---------- 图片查看器（案例图库点击看大图） ----------
+function openLightbox(src, alt) {
+  let lb = document.getElementById("lightbox");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "lightbox";
+    lb.innerHTML = `<img alt=""><button class="lightbox-close" aria-label="close">✕</button>`;
+    document.body.appendChild(lb);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb || e.target.classList.contains("lightbox-close")) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => e.key === "Escape" && closeLightbox());
+  }
+  const im = lb.querySelector("img");
+  im.src = src;
+  im.alt = alt || "";
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  if (lb) lb.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("click", (e) => {
+  const img = e.target.closest(".img-frame img");
+  if (img) openLightbox(img.currentSrc || img.src, img.alt);
+});
