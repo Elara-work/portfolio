@@ -20,10 +20,10 @@ const WORKS = [
   {
     id: "elara-stationery",
     category: "branding",
-    date: "2026-12-22",
-    year: "2026",
+    date: "2027-01-02",
+    year: "2027",
     featured: true,
-    cover: { image: "work-branding.jpg" },
+    cover: { image: "work-branding-2027.jpg" },
     tags: { zh: ["视觉识别", "印刷品"], en: ["Visual Identity", "Print"] },
     meta: {
       client: { zh: "企业定制", en: "Corporate Client" },
@@ -32,29 +32,29 @@ const WORKS = [
     zh: {
       title: "ELARA 企业定制视觉套系",
       summary:
-        "为一家设计工作室定制的基础视觉套系：信纸、信封、文件夹三件套，从设计到印刷一条线完成。",
+        "一套企业办公用品视觉套系：DL 信封、A4 信纸、方形便签、圆形封口贴，米白 × 灰棕一套色，从设计到印刷一条线完成。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "客户需要一套能日常使用、又能体现品牌气质的基础视觉物料。预算有限，但希望纸张质感不能廉价，所以设计上做减法，把成本留给纸张和工艺。",
+            "客户需要一套能日常使用、又能体现品牌气质的办公用品。预算有限，但纸张质感不能廉价，所以设计上做减法，把成本留给纸张和工艺。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "整体走极简路线：奶油色底 + 陶土橙文字，Logo 只在右上角出现一次，靠留白和纸张本身说话。信息层级控制在两档以内，避免套系内部互相抢视觉。",
+            "整套物料共用一个米白 × 灰棕色系与星球标志：DL 信封（220×110mm）只在左下角放小标志，A4 信纸（210×297mm）顶部品牌区 + 底部页脚一行小字，方形便签（100×100mm）与圆形封口贴（Φ50mm）延续同一语言。信息层级控制在两档以内，靠留白和纸张本身说话，避免套系内部互相抢视觉。",
           ],
         },
         {
           heading: "视觉呈现",
           paras: [
-            "定稿三件套如下，印刷采用胶版纸四色印刷，不需要后道工艺，控制在预算内。",
+            "四件套成品如图：信封 ×2、信纸、便签、封口贴一次打样到位。印刷采用胶版纸四色印刷，不需要后道工艺，控制在预算内。",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
-              label: "细节图占位 · 待替换实拍",
+              image: "work-branding-2027.jpg",
+              label: "企业套系 · DL信封 / A4信纸 / 便签 / 封口贴",
             },
           ],
         },
@@ -69,29 +69,29 @@ const WORKS = [
     en: {
       title: "ELARA Corporate Stationery Set",
       summary:
-        "A foundational stationery suite for a design studio: letterhead, envelope, and folder — designed and printed in one pipeline.",
+        "A corporate office stationery suite: DL envelopes, A4 letterhead, a square memo pad and round envelope seals — one cream × taupe palette, designed and printed in one pipeline.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "The client needed everyday basic stationery that still carried brand character. Budget was tight but paper quality was non-negotiable, so the design was simplified to leave room for stock and finishing.",
+            "The client needed everyday office supplies that still carried brand character. Budget was tight but paper quality was non-negotiable, so the design was simplified to leave room for stock and finishing.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "A minimal approach: cream base with terracotta type, the logo appearing once per item. Information hierarchy kept to two levels so the pieces don't compete with each other.",
+            "The whole suite shares one cream × taupe palette and the planet mark: DL envelopes (220×110mm) carry a small logo at the lower left, A4 letterhead (210×297mm) keeps a brand header and a one-line footer, and the memo pad (100×100mm) and round seals (Φ50mm) repeat the same language. Hierarchy stays within two levels — whitespace and stock do the talking, so no piece competes for attention.",
           ],
         },
         {
           heading: "Final Visuals",
           paras: [
-            "The final three-piece set, printed offset in four colors on uncoated stock — no special finishing, staying within budget.",
+            "The four-piece set as produced: two envelopes, letterhead, memo pad and seals proofed in one round. Printed offset in four colors on uncoated stock — no special finishing, staying within budget.",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #8c3b2a 100%)",
-              label: "Detail shot placeholder",
+              image: "work-branding-2027.jpg",
+              label: "Corporate suite · DL envelope / A4 letterhead / memo pad / seal",
             },
           ],
         },
