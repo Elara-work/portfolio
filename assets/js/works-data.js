@@ -107,93 +107,87 @@ const WORKS = [
   {
     id: "elara-logo",
     category: "logo",
-    date: "2026-12-15",
-    year: "2026",
+    date: "2027-01-02",
+    year: "2027",
     featured: false,
-    cover: { image: "work-logo.jpg" },
+    cover: { image: "work-logo-2027.jpg" },
     tags: { zh: ["Logo", "字体设计"], en: ["Logo", "Lettering"] },
     meta: {
       client: { zh: "个人项目", en: "Personal Project" },
       role: { zh: "独立设计", en: "Independent Design" },
     },
     zh: {
-      title: "ELARA Logo 设计提案",
+      title: "ELARA 标志设计规范",
       summary:
-        "为自己的品牌做一套 Logo 提案：三个图形方向的探索，以及字标与图形标组合的最终方案。",
+        "品牌标志的标准设计图稿：网格构成、字标比例、安全留白与四种应用变体，一张图讲清标志的使用规则。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "给自己品牌定一套 Logo：既要能用在小尺寸的名片上，也要能印在包装盒这种大面上。这是给自己做设计，反而最容易纠结。",
+            "给品牌标志补一张正规的设计图稿：名片、海报、包装上反复出现的星球标志和 ELARA 字标，需要一份构成依据，方便后续印刷和延展时有据可依。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "探索了三个方向：几何图形标（适合缩放）、纯字标（气质沉稳）、图形+字标组合（应用最灵活）。最终选了组合方案，图形在名片上单独用，整套物料上用完整组合。",
-          ],
-          gallery: [
-            {
-              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
-              label: "方向 A：纯字标（被推翻）",
-            },
+            "整张图稿以「x 为标志组合的基本计量单位」：主标志横向 12x、纵向 2x 的网格里定位星球图形与字标；右侧分解图分别标注网格与构成（6x×6x，核心 1x）、字标与副标的比例（12x 宽，副标 1.5x / 0.35x）以及四周边距 2x 的安全留白。",
+            "底部一排给出四种应用状态：单独图形、标准字标、反白版本、单色版本——覆盖从米白纸面到深色色带的所有使用场景。",
           ],
         },
         {
           heading: "视觉呈现",
-          paras: ["最终方案与最小尺寸测试。"],
+          paras: [
+            "图稿成品如图：左侧主标志组合的完整网格标注，右侧三项规范分解，底部四种变体。灰棕色细线网格既标尺又呼应印刷制图的气质。",
+          ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
-              label: "最小尺寸应用测试占位",
+              image: "work-logo-2027.jpg",
+              label: "标志设计图稿 · 网格 / 构成 / 留白 / 变体",
             },
           ],
         },
         {
           heading: "结果与反思",
           paras: [
-            "Logo 已经在全站和名片、包装上实际使用。反思：给自己做设计的效率远低于给客户做，关键是提前写清楚使用场景清单，再动手画。",
+            "有了这张规范图，名片色块里的标志、海报页脚的字标都能按同一比例复现，打样来回对色的时间明显变短。反思：标志规范不是给外人看的装饰，而是给自己省时间的工具——越早画越好。",
           ],
         },
       ],
     },
     en: {
-      title: "ELARA Logo Design Proposal",
+      title: "ELARA Logo Design Sheet",
       summary:
-        "A logo proposal for my own brand: three graphic directions explored, ending in a combined wordmark + symbol system.",
+        "The standard design sheet for the brand mark: grid construction, wordmark proportions, clear space and four application variants — all usage rules on one sheet.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "A logo for my own brand that works at business-card size and on large packaging surfaces. Designing for yourself is paradoxically the hardest to decide.",
+            "A proper design sheet for the brand mark: the planet symbol and ELARA wordmark appear on cards, posters and packaging, and needed a documented construction to guide printing and future extensions.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "Three directions: a geometric symbol (scales well), a pure wordmark (quiet and steady), and a combined lockup (most flexible in application). The combined system won — symbol alone on cards, full lockup elsewhere.",
-          ],
-          gallery: [
-            {
-              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
-              label: "Direction A: pure wordmark (rejected)",
-            },
+            "The sheet uses 'x' as the basic unit of the lockup: the main logo sits in a 12x-wide, 2x-tall grid positioning the planet mark and wordmark. Three breakdown panels on the right document grid construction (6x×6x with a 1x core), wordmark and subline proportions (12x wide; subline 1.5x / 0.35x), and 2x clear space on all sides.",
+            "A bottom row shows four application states: symbol alone, standard wordmark, reversed, and monochrome — covering every context from cream paper to dark bands.",
           ],
         },
         {
           heading: "Final Visuals",
-          paras: ["The final system and minimum-size testing."],
+          paras: [
+            "The finished sheet: full grid annotation of the main lockup on the left, three specification panels on the right, and four variants along the bottom. The taupe hairline grid doubles as a ruler and echoes the drafting character of print design.",
+          ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
-              label: "Minimum size test placeholder",
+              image: "work-logo-2027.jpg",
+              label: "Logo design sheet · Grid / Construction / Clear space / Variants",
             },
           ],
         },
         {
           heading: "Outcome & Reflection",
           paras: [
-            "The logo is now in actual use across this site, cards, and packaging. Reflection: listing usage scenarios before drawing anything would have saved days of second-guessing.",
+            "With this sheet, the mark inside the card color block and the wordmark on poster footers reproduce at the same proportions, noticeably shortening proofing rounds. Reflection: a logo sheet isn't decoration for outsiders — it's a tool that saves yourself time; the earlier you draw it, the better.",
           ],
         },
       ],
