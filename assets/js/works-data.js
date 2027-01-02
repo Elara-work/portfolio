@@ -130,19 +130,19 @@ const WORKS = [
         {
           heading: "设计思路",
           paras: [
-            "整张图稿以「x 为标志组合的基本计量单位」：主标志横向 12x、纵向 2x 的网格里定位星球图形与字标；右侧分解图分别标注网格与构成（6x×6x，核心 1x）、字标与副标的比例（12x 宽，副标 1.5x / 0.35x）以及四周边距 2x 的安全留白。",
-            "底部一排给出四种应用状态：单独图形、标准字标、反白版本、单色版本——覆盖从米白纸面到深色色带的所有使用场景。",
+            "整张图稿以「x 为标志组合的基本计量单位」：左侧是标准组合的完整网格图；右侧六项分解——网格制图、构成与比例（核心 1x）、字标与字距、组合尺寸（4X 高）、标准色（暖米白 / 深棕）与深色应用，把标志的每个使用参数都定死。",
+            "标准色直接给出暖米白与深棕两块的配比，深色应用面板展示标志在深棕底上的反白效果——从纸面到深色色带的所有场景一次覆盖。",
           ],
         },
         {
           heading: "视觉呈现",
           paras: [
-            "图稿成品如图：左侧主标志组合的完整网格标注，右侧三项规范分解，底部四种变体。灰棕色细线网格既标尺又呼应印刷制图的气质。",
+            "图稿成品如图：左侧标准组合网格大图，右侧六格规范分解。灰棕细线网格既是标尺，也呼应印刷制图的气质。",
           ],
           gallery: [
             {
               image: "work-logo-2027.jpg",
-              label: "标志设计图稿 · 网格 / 构成 / 留白 / 变体",
+              label: "标志设计图稿 · 标准组合 / 网格制图 / 构成比例 / 标准色",
             },
           ],
         },
@@ -168,19 +168,19 @@ const WORKS = [
         {
           heading: "Design Thinking",
           paras: [
-            "The sheet uses 'x' as the basic unit of the lockup: the main logo sits in a 12x-wide, 2x-tall grid positioning the planet mark and wordmark. Three breakdown panels on the right document grid construction (6x×6x with a 1x core), wordmark and subline proportions (12x wide; subline 1.5x / 0.35x), and 2x clear space on all sides.",
-            "A bottom row shows four application states: symbol alone, standard wordmark, reversed, and monochrome — covering every context from cream paper to dark bands.",
+            "The sheet uses 'x' as the basic unit of the lockup: the left panel shows the standard lockup on its full construction grid, and six breakdown panels on the right pin down every usage parameter — grid drawing, construction and proportion (1x core), wordmark and letter spacing, lockup dimensions (4X tall), standard colors (warm cream / deep brown), and dark-background application.",
+            "The color panel fixes the warm-cream and deep-brown pair, while the dark application panel shows the reversed mark on brown — covering every context from paper to dark bands in one sheet.",
           ],
         },
         {
           heading: "Final Visuals",
           paras: [
-            "The finished sheet: full grid annotation of the main lockup on the left, three specification panels on the right, and four variants along the bottom. The taupe hairline grid doubles as a ruler and echoes the drafting character of print design.",
+            "The finished sheet: a large standard-lockup grid on the left, six specification panels on the right. The taupe hairline grid doubles as a ruler and echoes the drafting character of print design.",
           ],
           gallery: [
             {
               image: "work-logo-2027.jpg",
-              label: "Logo design sheet · Grid / Construction / Clear space / Variants",
+              label: "Logo design sheet · Standard lockup / Grid / Proportion / Colors",
             },
           ],
         },
