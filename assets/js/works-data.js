@@ -289,93 +289,87 @@ const WORKS = [
   {
     id: "elara-poster",
     category: "poster",
-    date: "2026-11-20",
-    year: "2026",
+    date: "2027-01-02",
+    year: "2027",
     featured: true,
-    cover: { image: "work-poster.jpg" },
-    tags: { zh: ["海报", "字体排印"], en: ["Poster", "Typography"] },
+    cover: { image: "work-poster-2027.jpg" },
+    tags: { zh: ["海报", "品牌宣传"], en: ["Poster", "Brand Promotion"] },
     meta: {
-      client: { zh: "自主练习", en: "Self-initiated" },
-      role: { zh: "独立设计", en: "Independent Design" },
+      client: { zh: "个人项目 · 已安排印刷", en: "Personal · Printed" },
+      role: { zh: "设计 + 印刷", en: "Design + Printing" },
     },
     zh: {
       title: "ELARA 主题海报",
       summary:
-        "一张以品牌名为主题的字形海报练习：大字标 + 几何图形构成，探索衬线字在海报上的张力。",
+        "一张 420×570mm 大幅面品牌海报：米白底信息分区 + 灰棕收底，服务、作品与流程一图讲完。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "想检验自己「用尽量少的元素撑起一张海报」的想法：只用品牌字标和两个几何形状，不做任何插画。",
+            "大幅面海报是工作室对外展示的门面：要在一张 420×570mm 的纸上同时讲清楚「我是谁、做什么、怎么合作」，挂在墙面三米外也要能一眼抓住。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "构图走「上重下轻」：字标压在画面上三分之一处，底部用形状群做视觉锚点。试过居中对称的版本，太像封面不像海报，放弃了。",
-          ],
-          gallery: [
-            {
-              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
-              label: "对称构图版本（被推翻）",
-            },
+            "整张海报按三段阅读节奏排布：顶部品牌区 + 主标题「让品牌被看见，被记住」；中部「设计服务」四宫格与「精选作品」三张实景图，右侧竖排「设计让生活多一点可能」做纵向引导；底部灰棕色带收住整页——「好设计，让平凡的日子也闪闪发光」 + 01/02/03 合作流程 + 联系方式，一图讲完一个工作室。",
+            "大幅面与单页的关键差别是观看距离：主标题与区块标题按「三米可读」定字号，细节文字保证一米内清晰，信息层级比单页拉得更开。",
           ],
         },
         {
           heading: "视觉呈现",
-          paras: ["定稿海报与上墙效果。"],
+          paras: [
+            "420×570mm 成品设计如图。米白纸色区域与灰棕色带的衔接对齐三栏网格，跨色文字在打样时逐一对色，避免两色区视觉深浅不一致。",
+          ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #2a1d16 100%)",
-              label: "上墙实拍占位 · 待替换",
+              image: "work-poster-2027.jpg",
+              label: "成品设计 · 420×570mm",
             },
           ],
         },
         {
           heading: "结果与反思",
           paras: [
-            "这张海报的构图逻辑后来被复用到了包装设计上。反思：海报练习的价值不在「好看」，而在建立一套可以反复调用的构图语汇。",
+            "大幅面印刷要重新校色——同一套米白在 A3 打样和 420mm 满幅输出上的观感不同，量产前必须按实际幅面打一次样。反思：海报的留白和单页不一样，大幅面远看靠色块与对比，近看靠细节，两层都要照顾到。",
           ],
         },
       ],
     },
     en: {
-      title: "ELARA Typography Poster",
+      title: "ELARA Brand Poster",
       summary:
-        "A poster exercise built around the brand wordmark: large type plus geometric shapes, testing the tension of serifs in poster format.",
+        "A 420×570mm large-format brand poster: structured off-white panels closed by a taupe band — services, works and process in one sheet.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "A test of the idea that a poster can hold with minimal elements: only the wordmark and two geometric shapes, no illustration.",
+            "A large-format poster is the studio's public face: who we are, what we do, and how to work with us — all on one 420×570mm sheet, readable from three meters away on a wall.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "Top-heavy composition: the wordmark sits in the upper third, with a cluster of shapes anchoring the bottom. A centered symmetric version felt like a book cover, not a poster — rejected.",
-          ],
-          gallery: [
-            {
-              gradient: "linear-gradient(135deg, #8a9bb8 0%, #4a5878 100%)",
-              label: "Symmetric version (rejected)",
-            },
+            "The poster reads in three movements: a brand header with the headline 'Get seen, get remembered'; a middle section with a four-tile service grid and three selected-work photos, with a vertical accent line guiding the eye; and a taupe footer band closing the page — 'Good design makes ordinary days shine', a 01/02/03 process and contact block.",
+            "Large format differs from a flyer mainly in viewing distance: headline and section titles are sized for three-meter reading, detail copy stays clear within one meter, and the hierarchy is stretched wider than on a flyer.",
           ],
         },
         {
           heading: "Final Visuals",
-          paras: ["The final poster and how it looks on a wall."],
+          paras: [
+            "The 420×570mm piece as produced. The off-white panels and taupe band align to a three-column grid; type crossing the color boundary was color-matched at proofing to keep both zones visually even.",
+          ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #c25e3a 0%, #2a1d16 100%)",
-              label: "Wall shot placeholder",
+              image: "work-poster-2027.jpg",
+              label: "Final design · 420×570mm",
             },
           ],
         },
         {
           heading: "Outcome & Reflection",
           paras: [
-            "The compositional logic was later reused in packaging work. Reflection: poster exercises matter less for \"looking good\" than for building a reusable compositional vocabulary.",
+            "Large-format printing needs its own color pass — the same off-white looks different between an A3 proof and a full-width 420mm output, so proof at the real size before the run. Reflection: whitespace works differently at scale — color blocks and contrast carry the poster from afar, details reward the close look; both layers matter.",
           ],
         },
       ],
