@@ -67,7 +67,7 @@ function rel() {
 
 function coverHTML(cover) {
   if (cover.image) {
-    return `<img src="${rel()}assets/img/${cover.image}" alt="" style="width:100%;height:100%;object-fit:cover">`;
+    return `<img src="${rel()}assets/img/${cover.image}" alt="" loading="lazy">`;
   }
   return `<div style="width:100%;height:100%;background:${cover.gradient}">${cover.label}</div>`;
 }
