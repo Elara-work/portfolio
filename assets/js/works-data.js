@@ -461,48 +461,49 @@ const WORKS = [
   {
     id: "elara-booklet",
     category: "booklet",
-    date: "2026-11-05",
-    year: "2026",
+    date: "2027-01-02",
+    year: "2027",
     featured: false,
-    cover: { image: "work-booklet.jpg" },
-    tags: { zh: ["画册", "骑马钉"], en: ["Booklet", "Saddle Stitch"] },
+    cover: { image: "work-booklet-2027.jpg" },
+    tags: { zh: ["画册", "胶装"], en: ["Booklet", "Perfect Bound"] },
     meta: {
-      client: { zh: "企业定制", en: "Corporate Client" },
+      client: { zh: "品牌宣传", en: "Brand Promotion" },
       role: { zh: "版式设计 / 印刷统筹", en: "Layout / Print Coordination" },
     },
     zh: {
       title: "ELARA 品牌画册",
       summary:
-        "12 页品牌介绍画册：骑马钉装订、跨页版式，重点是把画册的印刷工艺和页面节奏一起考虑。",
+        "胶装品牌画册：封面讲清「谁、做什么、怎么合作」，内页延续同一版式语言，一册拿在手里就能认识这个品牌。",
       sections: [
         {
           heading: "项目背景",
           paras: [
-            "给品牌做一本随身携带的介绍画册，场景是递给客户翻阅。12 页、A5 大小，骑马钉装订控制成本。",
+            "一本能递到客户手里的品牌画册：封面要在三秒内讲清楚品牌定位，翻开后内页再用统一的版式语言把服务、作品和流程展开。相比传单和海报，画册的优势是可以慢慢翻、反复看。",
           ],
         },
         {
           heading: "设计思路",
           paras: [
-            "版式按「节奏呼吸」排布：文字页和图片页交替，每两个跨页出现一次橙色色块作为视觉锚点。页边距统一网格，翻页时视线落点稳定。",
+            "封面延续海报的三段式：顶部星球标志与 ELARA 字标、主标题「让品牌被看见，被记住」+「设计让生活多一点可能」竖排引导，中部「设计服务」四宫格（品牌视觉 / 印刷品 / 数字设计 / 定制方案），底部深棕色带收住——好设计标语 + 01/02/03 合作流程。",
+            "内页与封面共用同一网格与配色：跨页大标题 + 图片区 + 页脚信息条，翻页时节奏稳定。装订选胶装而非骑马钉，书脊更平整、页数上限也更宽，适合后续内容扩充。",
           ],
         },
         {
           heading: "视觉呈现",
           paras: [
-            "成品跨页实拍。骑马钉对页数有要求（4 的倍数），定稿时把多余的 2 页合并掉了。",
+            "成品实拍如图：封面立姿展示完整版式，内页跨页延续封面语言——「让品牌成为更好的自己」大标题、精选作品图片区与页脚流程条，前后翻看视觉一致。",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
-              label: "内页跨页占位 · 待替换",
+              image: "work-booklet-2027.jpg",
+              label: "成品实拍 · 胶装画册封面与内页跨页",
             },
           ],
         },
         {
           heading: "结果与反思",
           paras: [
-            "客户翻阅反馈不错。反思：画册设计和单页海报最大的区别是「翻页节奏」，先定 12 页的信息分布图，再设计每一页，效率高很多。",
+            "画册拿在手里的分量感明显比传单强，适合正式商务场合。反思：胶装画册内页要留足跨页图片出血，装订边吃掉约 3mm，不提前算进去图片会被压到书脊里。",
           ],
         },
       ],
@@ -510,36 +511,37 @@ const WORKS = [
     en: {
       title: "ELARA Brand Booklet",
       summary:
-        "A 12-page brand booklet: saddle-stitched with spread-based layouts, designed with both printing constraints and page rhythm in mind.",
+        "A perfect-bound brand booklet: the cover answers who/what/how in one glance, and the inner pages carry the same layout language — a brand you can get to know by flipping through.",
       sections: [
         {
           heading: "Background",
           paras: [
-            "A pocket-size brand booklet to hand to clients: 12 pages, A5, saddle stitch to keep cost down.",
+            "A brand booklet to hand to clients: the cover must position the brand within three seconds, and the inner pages unfold services, works and process in one consistent layout language. Unlike flyers and posters, a booklet invites slow, repeated reading.",
           ],
         },
         {
           heading: "Design Thinking",
           paras: [
-            "Layouts alternate between text and image pages, with a terracotta block appearing every two spreads as a visual anchor. A single grid keeps the eye's landing point stable while flipping.",
+            "The cover follows the poster's three-part structure: planet mark and ELARA wordmark at top, the headline 'Get seen, get remembered' with a vertical accent line, a four-tile services grid (brand identity / print / digital / custom solutions) in the middle, and a deep-taupe band closing the page — slogan plus a 01/02/03 process.",
+            "Inner pages share the cover's grid and palette: spread titles, image zones and footer info bars keep the rhythm stable while flipping. Perfect binding was chosen over saddle stitch for a flatter spine and a higher page ceiling, leaving room for future content.",
           ],
         },
         {
           heading: "Final Visuals",
           paras: [
-            "Final spread shots. Saddle stitch requires multiples of 4 pages, so two extra pages were merged before finalizing.",
+            "The finished piece as shot: the standing cover shows the full layout, and the inner spread continues the cover's language — the 'Become a better you' spread title, selected-work imagery and the footer process bar, visually consistent front to back.",
           ],
           gallery: [
             {
-              gradient: "linear-gradient(135deg, #3d241c 0%, #c25e3a 100%)",
-              label: "Inner spread placeholder",
+              image: "work-booklet-2027.jpg",
+              label: "Final shots · Perfect-bound cover and inner spread",
             },
           ],
         },
         {
           heading: "Outcome & Reflection",
           paras: [
-            "Client feedback was positive. Reflection: what separates booklets from single posters is pacing — mapping all 12 pages before designing any single one saved a lot of time.",
+            "The booklet's weight in hand clearly outclasses a flyer for formal business settings. Reflection: inner spreads need generous bleed for images — perfect binding eats about 3mm at the spine, and without planning for it, artwork gets swallowed into the gutter.",
           ],
         },
       ],
