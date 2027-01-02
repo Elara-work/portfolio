@@ -22,7 +22,7 @@ const WORKS = [
     category: "branding",
     date: "2027-01-02",
     year: "2027",
-    featured: true,
+    featured: false,
     cover: { image: "work-branding-2027.jpg" },
     tags: { zh: ["视觉识别", "印刷品"], en: ["Visual Identity", "Print"] },
     meta: {
@@ -109,7 +109,7 @@ const WORKS = [
     category: "logo",
     date: "2027-01-02",
     year: "2027",
-    featured: false,
+    featured: true,
     cover: { image: "work-logo-2027.jpg" },
     tags: { zh: ["Logo", "字体设计"], en: ["Logo", "Lettering"] },
     meta: {
@@ -285,7 +285,7 @@ const WORKS = [
     category: "poster",
     date: "2027-01-02",
     year: "2027",
-    featured: true,
+    featured: false,
     cover: { image: "work-poster-2027.jpg" },
     tags: { zh: ["海报", "品牌宣传"], en: ["Poster", "Brand Promotion"] },
     meta: {
@@ -463,7 +463,7 @@ const WORKS = [
     category: "booklet",
     date: "2027-01-02",
     year: "2027",
-    featured: false,
+    featured: true,
     cover: { image: "work-booklet-2027.jpg" },
     tags: { zh: ["画册", "胶装"], en: ["Booklet", "Perfect Bound"] },
     meta: {
@@ -552,7 +552,7 @@ const WORKS = [
     category: "packaging",
     date: "2027-01-02",
     year: "2027",
-    featured: false,
+    featured: true,
     cover: { image: "work-packaging-2027.jpg" },
     tags: { zh: ["包装", "品牌视觉"], en: ["Packaging", "Brand Identity"] },
     meta: {
