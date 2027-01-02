@@ -1516,9 +1516,22 @@ img {
   padding: 8px 2px;
   font: inherit;
   background: transparent;
+  background-image: none;
+  appearance: none;
   color: var(--text);
   resize: vertical;
   transition: border-color 0.2s ease;
+}
+
+/* Chrome/Safari 自动填充会强制涂白输入框，覆盖掉 */
+.board-form input:-webkit-autofill,
+.board-form input:-webkit-autofill:hover,
+.board-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  -webkit-text-fill-color: var(--text);
+  background-color: transparent;
+  background-image: none;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 .board-form input::placeholder,
